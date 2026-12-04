@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dra. Patricia Soledad Riveros</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+  --primary:#0ea5e9;--primary-dark:#0284c7;--primary-deep:#0c4a6e;--primary-light:#7dd3fc;--cyan:#06b6d4;
+  --tint:#e0f2fe;--tint-2:#f0f9ff;--line:#cfe8f7;--danger:#ef4444;--success:#10b981;
+  --text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+}
+[hidden]{display:none!important}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--primary-dark);outline-offset:2px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(14,165,233,.35)}100%{box-shadow:0 0 0 26px rgba(14,165,233,0)}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@property --arc{syntax:'<angle>';initial-value:70deg;inherits:false}
+@keyframes orbit{to{--ang:360deg}}
+
+/* ===== Intro ===== */
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;cursor:pointer;
+  background:radial-gradient(circle at 100% 0%,rgba(14,165,233,.16) 0%,transparent 55%),linear-gradient(135deg,#f9fdff 0%,#e6f5fe 100%);transition:opacity .5s ease}
+#intro.out{opacity:0;pointer-events:none}
+.brand-icon{width:92px;height:92px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:#fff;margin-bottom:1.8rem;
+  background:linear-gradient(135deg,#22d3ee,#0284c7);box-shadow:0 0 0 7px rgba(14,165,233,.2),0 14px 34px -10px rgba(2,132,199,.6);
+  animation:pop .7s cubic-bezier(.16,1,.3,1) both,ring 1.6s ease-out .5s 2}
+#intro h1{font-size:2rem;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:0 0 .6rem;color:var(--primary-deep);animation:slideUp .7s cubic-bezier(.16,1,.3,1) .25s both}
+#intro p{max-width:360px;margin:0 0 2rem;font-size:.9rem;font-weight:500;color:var(--muted);animation:slideUp .7s cubic-bezier(.16,1,.3,1) .4s both}
+.bar{width:170px;height:4px;border-radius:99px;overflow:hidden;background:var(--tint);animation:fadeIn .4s ease .6s both}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ee,#0284c7);animation:fill 2.2s cubic-bezier(.4,0,.2,1) .6s both}
+
+/* ===== Acceso (misma tarjeta orbital del panel) ===== */
+#login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1rem}
+.lg{
+  --a1:#22d3ee;--a2:#38bdf8;--a3:#0369a1;--accent:#0284c7;--line-c:#d6ebf8;--glow:rgba(2,132,199,.30);
+  --ring:7px;--ang:0deg;--arc:70deg;
+  position:relative;border:1.5px solid transparent;border-radius:28px;padding:3rem 2.5rem 2.5rem;width:100%;max-width:440px;text-align:center;
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--ang),transparent 0deg,transparent calc(360deg - var(--arc)),var(--a1) calc(360deg - var(--arc) * .65),var(--a2) calc(360deg - var(--arc) * .3),var(--a3) calc(360deg - 4deg),transparent 360deg) border-box,
+    linear-gradient(var(--line-c),var(--line-c)) border-box;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 28px -16px rgba(15,23,42,.14);
+  animation:slideUp .6s cubic-bezier(.16,1,.3,1),orbit 9s linear infinite;
+  transition:box-shadow .35s ease,--arc .5s ease,opacity .4s ease;
+}
+.lg:hover,.lg:focus-within{--arc:150deg;box-shadow:0 1px 2px rgba(15,23,42,.05),0 26px 46px -20px var(--glow)}
+.lg.ok{opacity:.55}
+.logo-icon{width:72px;height:72px;margin:.2rem auto 1.6rem;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:var(--accent);
+  background:linear-gradient(135deg,var(--a1),var(--a3)) center / 0% 0% no-repeat,var(--tint-2);box-shadow:0 0 0 var(--ring) rgba(14,165,233,.12);
+  transition:background-size .4s cubic-bezier(.16,1,.3,1),color .3s ease,box-shadow .35s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.lg:hover .logo-icon,.lg:focus-within .logo-icon{background-size:100% 100%,auto;color:#fff;transform:rotate(-4deg) scale(1.05);box-shadow:0 0 0 calc(var(--ring) + 3px) rgba(14,165,233,.18)}
+.lg h2{font-size:1.5rem;font-weight:800;line-height:1.1;color:var(--primary-deep);letter-spacing:-.035em;margin-bottom:.7rem}
+.lg p{color:var(--muted);font-size:.9rem;font-weight:500;margin-bottom:1.4rem}
+.user{display:flex;align-items:center;gap:12px;margin-bottom:1rem;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--tint-2);text-align:left}
+.user .av{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,#22d3ee,#0284c7)}
+.user b{display:block;font-size:.88rem;font-weight:700;color:var(--primary-deep);line-height:1.2}
+.user small{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
+.user .bi-check-circle-fill{margin-left:auto;color:var(--success)}
+.campo{position:relative}
+.campo>i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.campo.err{animation:shake .4s ease}
+.form-control{padding:12px 14px 12px 42px;border:2px solid var(--border);border-radius:12px;background-color:#f8fafc;font-size:.95rem;transition:.2s}
+.form-control:focus{border-color:var(--primary);background-color:#fff;box-shadow:0 0 0 4px rgba(14,165,233,.14)}
+.campo.err .form-control{border-color:var(--danger)}
+#msg{min-height:1.5rem;margin:.5rem 0 .9rem;font-size:.8rem;font-weight:600;color:var(--danger);text-align:left}
+.btn-p{background:linear-gradient(135deg,#0284c7,#0ea5e9);border:0;border-radius:14px;padding:14px;font-weight:700;font-size:.95rem;color:#fff;width:100%;letter-spacing:.3px;box-shadow:0 8px 24px rgba(14,165,233,.35);transition:.25s}
+.btn-p:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,165,233,.5)}
+.btn-p:disabled{opacity:.8}
+@media(max-width:700px){
+  .lg{padding:2rem 1.5rem;border-radius:22px;--ring:5px}
+  .logo-icon{width:60px;height:60px;font-size:1.8rem;border-radius:18px;margin-bottom:1.3rem}
+  #intro h1{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .lg{animation:none;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--a1),var(--a3)) border-box}
+  .logo-icon,.lg:hover .logo-icon,.lg:focus-within .logo-icon{transition:none;transform:none}
+  .brand-icon,#intro h1,#intro p,.bar,.bar i,.campo.err{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<section id="intro" aria-label="Presentación">
+  <div class="brand-icon"><i class="bi bi-folder2-open"></i></div>
+  <h1>Dra. Patricia Soledad Riveros</h1>
+  <p>Defensoría Oficial Civil y Comercial 6</p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+</section>
+
+<!-- Acceso -->
+<main id="login" hidden>
+  <div class="lg" id="card">
+    <div class="logo-icon"><i class="bi bi-shield-lock"></i></div>
+    <h2>Acceso al panel de Causas</h2>
+    <p>Ingrese su credencial para comenzar</p>
+    <div class="user"><div class="av"><i class="bi bi-person-fill"></i></div><div><b id="usuario"></b><small>Usuario</small></div><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="campo" id="campo"><i class="bi bi-lock"></i><input class="form-control" id="cred" type="password" placeholder="Credencial" aria-label="Credencial" aria-describedby="msg" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div id="msg" role="alert"></div>
+      <button class="btn-p" id="ok" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Ingresar</button>
+    </form>
+  </div>
+</main>
+
+<script>
+(function(){'use strict';
+const USUARIO='Patricia Soledad Riveros';   // usuario predefinido: no se elige
+const DESTINO='app.html';                // página que se abre al ingresar
+const SESION='riveros_sesion';            // marca de sesión (se borra al cerrar la pestaña)
+const SAL='riveros-panel:';
+const CLAVE=4211176612635438;             // la credencial no se guarda en texto: solo su huella
+const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
+const $=id=>document.getElementById(id);
+$('usuario').textContent=USUARIO;
+
+/* Intro: se pasa sola, o al tocar o presionar una tecla */
+let ya=false;
+function mostrarLogin(){
+  if(ya)return;ya=true;
+  $('intro').classList.add('out');
+  setTimeout(()=>{$('intro').hidden=true;$('login').hidden=false;$('cred').focus()},500);
+}
+const lento=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(mostrarLogin,lento?400:3000);
+$('intro').addEventListener('click',mostrarLogin);
+document.addEventListener('keydown',mostrarLogin);
+
+/* Acceso */
+function error(t){
+  $('msg').textContent=t;
+  const c=$('campo');c.classList.remove('err');void c.offsetWidth;c.classList.add('err');
+  $('cred').value='';$('cred').focus();
+}
+$('cred').addEventListener('input',()=>{$('msg').textContent='';$('campo').classList.remove('err')});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('cred').value.trim();
+  if(!v){error('Ingrese su credencial.');return}
+  if(h53(SAL+v)!==CLAVE){error('Credencial incorrecta. Verifique e intente de nuevo.');return}
+  try{sessionStorage.setItem(SESION,JSON.stringify({usuario:USUARIO,ingreso:Date.now()}))}catch(x){}
+  $('cred').value='';$('cred').disabled=true;
+  $('ok').disabled=true;$('ok').innerHTML='<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Ingresando…';
+  $('card').classList.add('ok');
+  setTimeout(()=>{location.href=DESTINO},600);
+});
+})();
+</script>
+</body>
+</html>

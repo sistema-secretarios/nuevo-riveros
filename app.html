@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dra. Patricia Soledad Riveros · Expedientes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --primary:#0ea5e9;--primary-dark:#0284c7;--primary-deep:#0c4a6e;--primary-light:#7dd3fc;--cyan:#06b6d4;
+  --tint:#e0f2fe;--tint-2:#f0f9ff;--line:#cfe8f7;
+  --success:#10b981;--warning:#f59e0b;--danger:#ef4444;
+  --text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 4px 16px rgba(15,23,42,.06);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.12);
+}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary-dark);outline-offset:2px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{to{opacity:0;transform:translateX(30px)}}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@property --arc{syntax:'<angle>';initial-value:70deg;inherits:false}
+@keyframes orbit{to{--ang:360deg}}
+
+/* ===== Tarjeta con borde orbital (estado vacío) ===== */
+#vacio{display:none;align-items:center;justify-content:center;padding:3rem 0 4rem}
+.lg{
+  --a1:#22d3ee;--a2:#38bdf8;--a3:#0369a1;--accent:#0284c7;--line-c:#d6ebf8;--glow:rgba(2,132,199,.30);
+  --ring:7px;--ang:0deg;--arc:70deg;
+  position:relative;border:1.5px solid transparent;border-radius:28px;padding:3rem 2.5rem 2.5rem;width:100%;max-width:480px;text-align:center;
+  background:linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--ang),transparent 0deg,transparent calc(360deg - var(--arc)),var(--a1) calc(360deg - var(--arc) * .65),var(--a2) calc(360deg - var(--arc) * .3),var(--a3) calc(360deg - 4deg),transparent 360deg) border-box,
+    linear-gradient(var(--line-c),var(--line-c)) border-box;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 28px -16px rgba(15,23,42,.14);
+  animation:slideUp .6s cubic-bezier(.16,1,.3,1),orbit 9s linear infinite;
+  transition:box-shadow .35s ease,--arc .5s ease;
+}
+.lg:hover{--arc:150deg;box-shadow:0 1px 2px rgba(15,23,42,.05),0 26px 46px -20px var(--glow)}
+.lg .logo-icon{width:72px;height:72px;margin:.2rem auto 1.6rem;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:var(--accent);
+  background:linear-gradient(135deg,var(--a1),var(--a3)) center / 0% 0% no-repeat,var(--tint-2);
+  box-shadow:0 0 0 var(--ring) rgba(14,165,233,.12);
+  transition:background-size .4s cubic-bezier(.16,1,.3,1),color .3s ease,box-shadow .35s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.lg:hover .logo-icon{background-size:100% 100%,auto;color:#fff;transform:rotate(-4deg) scale(1.05);box-shadow:0 0 0 calc(var(--ring) + 3px) rgba(14,165,233,.18)}
+.lg h2{font-size:1.5rem;font-weight:800;line-height:1.1;color:var(--primary-deep);letter-spacing:-.035em;margin-bottom:.7rem}
+.lg p{color:var(--muted);font-size:.9rem;font-weight:500;margin-bottom:1.4rem}
+.lg code{padding:.1rem .45rem;border-radius:8px;background:var(--tint);color:var(--primary-deep);font-size:.82rem;font-weight:700}
+.lg .why{margin:-.4rem 0 1.4rem;padding:8px 12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:.76rem;font-weight:600}
+.btn-p{background:linear-gradient(135deg,#0284c7,#0ea5e9);border:0;border-radius:14px;padding:14px;font-weight:700;font-size:.95rem;color:#fff;width:100%;letter-spacing:.3px;box-shadow:0 8px 24px rgba(14,165,233,.35);transition:.25s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,165,233,.5)}
+
+/* ===== App y encabezado ===== */
+#app{max-width:1600px;margin:0 auto;padding:20px;animation:fadeIn .5s ease}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding:1.2rem 2rem;
+  background:linear-gradient(135deg,#f9fdff 0%,#e6f5fe 100%);border:1px solid var(--line);border-radius:24px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 28px -18px rgba(2,132,199,.28)}
+.top::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 100% 0%,rgba(14,165,233,.16) 0%,transparent 55%)}
+.brand,.hacts{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{width:52px;height:52px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,#22d3ee,#0284c7);box-shadow:0 0 0 5px rgba(14,165,233,.2),0 8px 22px -8px rgba(2,132,199,.6)}
+.brand h1{font-size:1.3rem;font-weight:800;letter-spacing:-.3px;line-height:1.2;margin:0;color:var(--primary-deep)}
+.brand h1 small{display:block;margin-top:2px;font-size:.7rem;font-weight:500;letter-spacing:.3px;color:var(--muted)}
+.hacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.who{display:flex;align-items:center;gap:8px;max-width:420px;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:40px;font-size:.76rem;font-weight:600;color:var(--primary-deep)}
+.who i{color:var(--primary-dark);flex-shrink:0}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-imp{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border:0;border-radius:40px;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-size:.8rem;font-weight:700;box-shadow:0 6px 16px rgba(14,165,233,.35);transition:.2s}
+.btn-imp:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(14,165,233,.5)}
+
+/* ===== Indicadores ===== */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.5rem}
+.stat{flex:1 1 130px;padding:14px 16px;text-align:center;background:linear-gradient(135deg,#fff,#f8fafc);border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:14px;box-shadow:var(--shadow-sm);transition:.2s}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--primary-dark)}
+.stat span{display:block;margin-top:4px;font-size:.62rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.stat.hero{flex:2 1 280px;position:relative;overflow:hidden;text-align:left;padding:16px 22px;border:0;background:linear-gradient(135deg,#0369a1 0%,#0284c7 55%,#0ea5e9 100%);box-shadow:0 6px 20px rgba(14,165,233,.35)}
+.stat.hero::after{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.22) 0%,transparent 70%)}
+.stat.hero b{font-size:2.6rem;color:#fff}
+.stat.hero span{font-size:.82rem;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.92)}
+
+/* ===== Barra, solapas y filtros ===== */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border:1px solid var(--border);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:var(--shadow-md)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{display:inline-flex;align-items:center;padding:8px 16px;border:0;border-radius:40px;background:transparent;font-size:.82rem;font-weight:700;color:var(--muted);transition:.2s}
+.tabs button:hover{background:var(--tint-2);color:var(--primary-dark)}
+.tabs button.on{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.3)}
+.tabs i{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--tint);color:#0369a1;font-size:.7rem;font-weight:800}
+.tabs .on i{background:rgba(255,255,255,.25);color:#fff}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools input{min-width:240px;padding:8px 16px;border:2px solid var(--border);border-radius:40px;background:#f8fafc;font-size:.82rem;transition:.2s}
+.tools input:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(14,165,233,.14)}
+.seg{display:flex;padding:3px;border-radius:40px;background:#f1f5f9}
+.seg button{padding:6px 14px;border:0;border-radius:40px;background:transparent;font-size:.78rem;font-weight:700;color:var(--muted);transition:.2s}
+.seg button.on{background:#fff;color:var(--primary-dark);box-shadow:var(--shadow-md)}
+.btn-t{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:2px solid var(--border);border-radius:12px;background:#fff;font-size:.78rem;font-weight:700;color:#475569;transition:.2s}
+.btn-t:hover,.btn-t.show{background:var(--tint-2);border-color:var(--primary-light);color:var(--primary-dark);transform:translateY(-1px)}
+.btn-t:disabled{opacity:.45;pointer-events:none}
+.fil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 18px;background:var(--tint-2);border:1px solid var(--border);border-top:1px solid var(--line);border-bottom:0}
+.fil select{flex:1 1 170px;min-width:0;max-width:260px;padding:7px 12px;border:2px solid var(--border);border-radius:12px;background-color:#fff;font-size:.78rem;font-weight:600;color:#334155}
+.fil select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(14,165,233,.14);outline:none}
+
+/* ===== Tabla ===== */
+.tw{background:#fff;border:1px solid var(--border);border-radius:0 0 20px 20px;overflow-x:auto;box-shadow:var(--shadow-md)}
+table{width:100%;min-width:1040px;border-collapse:separate;border-spacing:0;font-size:.82rem}
+th{padding:12px 14px;text-align:left;white-space:nowrap;background:linear-gradient(135deg,#f8fafc,#f1f5f9);border-bottom:2px solid var(--border);font-size:.65rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#475569}
+td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+td.cx{max-width:360px}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--tint-2)}
+tr:last-child td{border:0}
+td small{display:block;color:var(--muted);font-size:.72rem}
+td small.dir{display:inline-flex;align-items:center;margin-top:3px;padding:2px 9px 2px 5px;border-radius:999px;background:#ecfeff;border:1px solid #a5f3fc;color:#0e7490!important;font-weight:700;font-size:.68rem}
+.age,.chip{display:inline-block;padding:5px 12px;border-radius:30px;font-size:.68rem;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.age.ok{background:#d1fae5;color:#065f46}
+.age.warn{background:#fef3c7;color:#92400e}
+.age.late{background:#fee2e2;color:#991b1b}
+.age.mut{background:#f1f5f9;color:#475569}
+.chip{background:var(--tint);color:#0369a1}
+.ac{display:flex;gap:4px;flex-wrap:nowrap}
+.ac button{width:32px;height:32px;display:grid;place-items:center;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:#475569;transition:.2s}
+.ac button:hover{background:var(--tint-2);border-color:var(--primary-light);color:var(--primary-dark);transform:translateY(-1px)}
+.ac button.go{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,165,233,.35)}
+.ac button.go:hover{box-shadow:0 6px 16px rgba(14,165,233,.5)}
+.empty{padding:2.5rem 1rem;text-align:center;color:var(--muted)}
+.empty i{opacity:.4}
+.pg{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--border);font-size:.78rem;font-weight:600;color:var(--muted)}
+.pg button{margin-left:6px;padding:4px 12px;border:2px solid var(--border);border-radius:10px;background:#fff;color:#475569;transition:.2s}
+.pg button:hover:not(:disabled){background:var(--tint-2);border-color:var(--primary-light);color:var(--primary-dark)}
+.pg button:disabled{opacity:.4}
+.rc{position:relative;height:300px}
+
+/* ===== Formularios y modales (Bootstrap) ===== */
+.form-label{font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#475569}
+.form-control,.form-select{padding:10px 14px;border:2px solid var(--border);border-radius:12px;background-color:#f8fafc;font-size:.88rem;transition:.2s}
+.form-control:focus,.form-select:focus{border-color:var(--primary);background-color:#fff;box-shadow:0 0 0 4px rgba(14,165,233,.14)}
+.form-check-input:checked{background-color:var(--primary-dark);border-color:var(--primary-dark)}
+.modal-content{border:0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.modal-header{padding:1.2rem 1.8rem;border:0;color:#fff;background:linear-gradient(135deg,#0c4a6e,#0284c7)}
+.modal-title{font-weight:800;letter-spacing:-.01em}
+.modal-header .btn-close{filter:brightness(0) invert(1);opacity:.8}
+.modal-body{padding:1.8rem}
+.modal-footer{padding:1rem 1.8rem;border-top:1px solid var(--border);background:#f8fafc}
+.modal .btn{padding:10px 22px;border:0;border-radius:12px;font-size:.85rem;font-weight:700;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;box-shadow:0 6px 20px rgba(14,165,233,.3)}
+.btn-primary:hover{transform:translateY(-2px);color:#fff;filter:brightness(1.05)}
+.btn-light{background:#fff;border:2px solid var(--border)!important;color:#475569}
+.btn-light:hover{background:#f1f5f9}
+.dropdown-menu{padding:6px;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg)}
+.dropdown-item{border-radius:10px;font-size:.82rem;font-weight:600;padding:8px 14px}
+.dropdown-item:hover{background:var(--tint-2);color:var(--primary-dark)}
+.hi{margin-bottom:10px;padding:8px 14px;border-left:3px solid var(--primary);border-radius:0 12px 12px 0;background:var(--tint-2);font-size:.85rem}
+.hi small{display:block;color:var(--muted)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:1.3rem}
+.dl div{padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:#f8fafc}
+.dl span{display:block;margin-bottom:2px;font-size:.62rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#475569}
+.dl b{font-size:.86rem;font-weight:600;overflow-wrap:anywhere}
+.obs{margin-bottom:1.3rem;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--tint-2);font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.sec-h{margin:0 0 .6rem;font-size:.8rem;font-weight:800;letter-spacing:.3px;color:var(--primary-deep)}
+.drop{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;background:rgba(12,74,110,.55);backdrop-filter:blur(4px);color:#fff;font-size:1.3rem;font-weight:800;pointer-events:none}
+.drop.on{display:flex}
+
+/* ===== Alta, edición y marcas ===== */
+.src{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#ecfeff;border:1px solid #a5f3fc;color:#0e7490;font-size:.6rem;font-weight:800;letter-spacing:.3px;text-transform:uppercase;vertical-align:middle}
+tbody tr.hl{background:#fef9c3}
+tbody tr.hl td{transition:background .6s}
+.aud-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.aud-row input[type=datetime-local]{flex:0 0 230px;max-width:100%}
+.aud-row input[type=text]{flex:1 1 200px;min-width:0}
+.aud-row .btn-t{padding:0 12px}
+.form-text.dup{color:#92400e;font-weight:600}
+.req{color:var(--danger)}
+
+/* ===== Estado de los archivos ===== */
+.est{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-.6rem 0 1.2rem}
+.est:empty{display:none}
+.ec{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 14px;border:1px solid var(--border);border-radius:40px;background:#fff;font-size:.74rem;font-weight:600;color:#334155}
+.ec b{font-weight:800}
+.ec.ok{border-color:#a7f3d0;background:#ecfdf5;color:#065f46}
+.ec.no{border-color:#fecaca;background:#fef2f2;color:#991b1b}
+
+/* ===== Avisos ===== */
+#toasts{position:fixed;right:24px;bottom:24px;z-index:2000;display:flex;flex-direction:column;gap:10px;max-width:400px}
+.tt{padding:14px 20px;border-radius:14px;border-left:4px solid var(--success);background:rgba(15,23,42,.95);backdrop-filter:blur(12px);box-shadow:var(--shadow-lg);color:#fff;font-size:.87rem;font-weight:600;animation:slideIn .35s cubic-bezier(.16,1,.3,1)}
+.tt.err{border-left-color:var(--danger)}
+.tt.removing{animation:slideOut .3s forwards}
+
+@media(max-width:700px){
+  #app{padding:12px}
+  .top{padding:1rem;border-radius:20px}
+  .bar{padding:12px}
+  .tools input{min-width:0;flex:1}
+  .lg{padding:2rem 1.5rem;border-radius:22px;--ring:5px}
+  .lg .logo-icon{width:60px;height:60px;font-size:1.8rem;border-radius:18px;margin-bottom:1.3rem}
+  .brand-icon{width:44px;height:44px;font-size:1.35rem;border-radius:14px}
+  .brand h1{font-size:1.05rem}
+  .who{max-width:100%}
+  .fil select{max-width:none}
+}
+@media print{#toasts,.drop{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .lg{animation:none;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--a1),var(--a3)) border-box}
+  .lg .logo-icon,.lg:hover .logo-icon{transition:none;transform:none}
+  #app,.tt{animation:none}
+}
+
+/* ===== Botón Salir y aviso de salida ===== */
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.salir-bar{display:flex;justify-content:flex-end;margin:-4px 6px 10px}
+.salir{position:relative;z-index:5}
+.btn-salir{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:2px solid #fecaca;border-radius:12px;background:#fff;font-size:.78rem;font-weight:700;color:#b91c1c;transition:.2s}
+.btn-salir:hover,.btn-salir[aria-expanded="true"]{background:#fef2f2;border-color:#f87171;color:#991b1b;transform:translateY(-1px)}
+.btn-salir:disabled{opacity:.6;pointer-events:none}
+.btn-salir:focus-visible,.sp-no:focus-visible,.sp-si:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+.salir-pop{--sh:0px;--ar:30px;position:absolute;top:calc(100% + 14px);right:calc(var(--sh) * -1);z-index:1100;display:none;width:340px;max-width:calc(100vw - 32px);
+  background:#fff;border:1px solid #fecaca;border-radius:18px;text-align:left;
+  box-shadow:0 24px 50px -12px rgba(185,28,28,.38),0 4px 14px rgba(15,23,42,.08);transform-origin:calc(100% - var(--ar) - var(--sh)) 0}
+.salir-pop.on{display:block;animation:popIn .22s cubic-bezier(.16,1,.3,1)}
+.salir-pop::before{content:'';position:absolute;top:-8px;right:calc(var(--ar) + var(--sh));width:14px;height:14px;transform:rotate(45deg);border-radius:3px 0 0 0;background:#dc2626}
+.sp-h{display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:17px 17px 0 0;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;font-size:.92rem;font-weight:800;letter-spacing:-.01em}
+.sp-h i{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.2);font-size:.95rem}
+.sp-b{padding:14px 18px 16px}
+.sp-b p{margin:0 0 6px;font-size:.84rem;font-weight:600;line-height:1.45;color:#7f1d1d}
+.sp-b small{display:block;margin-bottom:14px;font-size:.72rem;font-weight:500;color:var(--muted)}
+.sp-a{display:flex;justify-content:flex-end;gap:8px}
+.sp-no,.sp-si{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:12px;font-size:.8rem;font-weight:700;transition:.2s}
+.sp-no{border:2px solid var(--border);background:#fff;color:#475569}
+.sp-no:hover{background:#f1f5f9}
+.sp-si{border:0;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;box-shadow:0 6px 16px rgba(239,68,68,.35)}
+.sp-si:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 22px rgba(239,68,68,.5)}
+.sp-si:disabled,.sp-no:disabled{opacity:.7;pointer-events:none}
+@media(max-width:700px){.salir-bar{margin:0 2px 8px}}
+@media print{.salir-bar{display:none!important}}
+@media(prefers-reduced-motion:reduce){.salir-pop.on{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="salir-bar">
+    <div class="salir">
+      <button class="btn-salir" id="btnSalir" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="salirPop" title="Salir del panel y volver al acceso"><i class="bi bi-box-arrow-right"></i> Salir</button>
+      <div class="salir-pop" id="salirPop" role="alertdialog" aria-labelledby="salirT" aria-describedby="salirD">
+        <div class="sp-h"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span id="salirT">¿Salir del panel?</span></div>
+        <div class="sp-b">
+          <p id="salirD">Se cerrará la sesión y volverá a la pantalla de acceso. Deberá ingresar su credencial para entrar de nuevo.</p>
+          <small>Los expedientes guardados en este navegador no se borran.</small>
+          <div class="sp-a"><button class="sp-no" id="salirNo" type="button">Cancelar</button><button class="sp-si" id="salirSi" type="button"><i class="bi bi-box-arrow-right"></i> Salir</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <header class="top">
+    <div class="brand"><div class="brand-icon"><i class="bi bi-folder2-open"></i></div><h1>Dra. Patricia Soledad Riveros <small>Defensoría Oficial Civil y Comercial 6 · panel de expedientes</small></h1></div>
+    <div class="hacts">
+      <div class="who" title="Origen de los datos que se están mostrando"><i class="bi bi-database-check"></i><span id="fuente">Cargando datos…</span></div>
+      <button class="btn-imp" id="btnNuevo" title="Cargar un expediente nuevo"><i class="bi bi-plus-lg"></i> Nuevo expediente</button>
+      <button class="btn-t" id="btnRec" title="Volver a leer los archivos JSON de la carpeta (secretarios-def, datos, causas nueva e histórica, defensoría)"><i class="bi bi-arrow-repeat"></i> Recargar</button>
+      <div class="dropdown"><button class="btn-t dropdown-toggle" id="btnExp" data-bs-toggle="dropdown" aria-expanded="false" title="Descargar los datos actuales"><i class="bi bi-download"></i> Exportar</button>
+        <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-ex="exp">Expedientes (riveros_expedientes.json)</button></li><li><button class="dropdown-item" data-ex="todo">Todo el panel (copia de respaldo)</button></li></ul></div>
+      <button class="btn-t" id="btnImp" title="Elija los archivos JSON (puede marcar varios a la vez)"><i class="bi bi-upload"></i> Importar JSON</button>
+      <input type="file" id="file" accept=".json,application/json" multiple hidden>
+    </div>
+  </header>
+  <div class="est" id="estArch"></div>
+
+  <div id="carga" class="empty"><div class="spinner-border text-primary mb-3" role="status"></div><div>Leyendo <b>secretarios-def_miscausas.json</b>, <b>secretarios-def_causas.json</b>, <b>datos.json</b>, <b>causas_nueva.json</b>, <b>causas_historica.json</b>, <b>causas-defensoria.json</b> y <b>causas-2defensoria.json</b>…</div></div>
+
+  <div id="vacio"><div class="lg">
+    <div class="logo-icon"><i class="bi bi-file-earmark-arrow-up"></i></div>
+    <h2>Todavía no hay expedientes</h2>
+    <p>Guarde <code>secretarios-def_miscausas.json</code>, <code>secretarios-def_causas.json</code>, <code>datos.json</code>, <code>causas_nueva.json</code>, <code>causas_historica.json</code>, <code>causas-defensoria.json</code> y <code>causas-2defensoria.json</code> en la misma carpeta (o repositorio) que esta página y se cargarán solos. También puede elegir el archivo a mano o cargar un expediente nuevo con «Nuevo expediente».</p>
+    <div class="why" id="vacioMotivo" style="display:none"></div>
+    <button class="btn-p" id="btnImp2"><i class="bi bi-upload me-2"></i>Elegir los archivos JSON</button>
+  </div></div>
+
+  <main id="main" style="display:none">
+    <section class="stats" id="stats"></section>
+    <div class="bar">
+      <div class="tabs" id="tabs"></div>
+      <div class="tools">
+        <input id="q" placeholder="Buscar nº, carátula, juzgado, empleado u observación…" autocomplete="off" aria-label="Buscar">
+        <div class="seg" id="seg"><button data-o="fecha" title="Fecha del registro, de la más reciente a la más antigua">Fecha</button><button data-o="nro">Nº expte.</button><button data-o="az">A–Z</button><button data-o="aud">Audiencia</button></div>
+        <div class="dropdown"><button class="btn-t dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-printer"></i> Imprimir</button>
+          <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-pr="fil">Solo lo filtrado</button></li><li><button class="dropdown-item" data-pr="todo">Todos los expedientes</button></li></ul></div>
+        <button class="btn-t" id="rep"><i class="bi bi-graph-up"></i> Reporte estadístico</button>
+      </div>
+    </div>
+    <div class="fil">
+      <select id="fTipo" aria-label="Tipo de proceso"></select>
+      <select id="fEmp" aria-label="Empleado"></select>
+      <select id="fJuz" aria-label="Juzgado"></select>
+      <select id="fModo" aria-label="Modo de intervención"></select>
+      <select id="fAnio" aria-label="Año del expediente"></select>
+      <select id="fOrig" aria-label="Origen del registro"></select>
+      <button class="btn-t" id="fClr"><i class="bi bi-x-circle"></i> Limpiar</button>
+    </div>
+    <div class="tw"><div id="tbl"></div><div class="pg" id="pg"></div></div>
+  </main>
+</div>
+
+<!-- Detalle del expediente -->
+<div class="modal fade" id="mDet" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="dT"></h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body" id="dB"></div>
+  <div class="modal-footer"><button class="btn btn-light" id="dCopy"><i class="bi bi-clipboard me-1"></i>Copiar número</button><button class="btn btn-light" id="dPrint"><i class="bi bi-printer me-1"></i>Imprimir ficha</button><button class="btn btn-light" id="dEdit"><i class="bi bi-pencil me-1"></i>Editar</button><button class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button></div>
+</div></div></div>
+
+<!-- Alta y edición -->
+<div class="modal fade" id="mEdit" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="eT"></h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+    <form id="eForm" novalidate autocomplete="off"><div class="row g-3">
+      <div class="col-md-4"><label class="form-label" for="eNro">Nº de expediente <span class="req">*</span></label><input class="form-control" id="eNro" placeholder="185544/2025"><div class="form-text dup" id="eDup"></div></div>
+      <div class="col-md-8"><label class="form-label" for="eCar">Carátula</label><input class="form-control" id="eCar" placeholder="APELLIDO NOMBRE S/ Acción"></div>
+      <div class="col-md-6"><label class="form-label" for="eTipo">Tipo de proceso</label><input class="form-control" id="eTipo" list="dlTipo" placeholder="Familia, Alimentos…"></div>
+      <div class="col-md-6"><label class="form-label" for="eModo">Modo de intervención</label><input class="form-control" id="eModo" list="dlModo" placeholder="Patrocinante Actor…"></div>
+      <div class="col-md-6"><label class="form-label" for="eJuz">Juzgado</label><input class="form-control" id="eJuz" list="dlJuz"></div>
+      <div class="col-md-6"><label class="form-label" for="eEmp">Empleado</label><input class="form-control" id="eEmp" list="dlEmp"></div>
+      <div class="col-md-4"><label class="form-label" for="eEst">Estado procesal</label><select class="form-select" id="eEst"></select></div>
+      <div class="col-12"><label class="form-label" for="eObs">Observaciones</label><textarea class="form-control" id="eObs" rows="3"></textarea></div>
+      <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-2"><label class="form-label m-0">Audiencias</label><button type="button" class="btn-t" id="eAddAud"><i class="bi bi-plus-lg"></i> Agregar audiencia</button></div>
+        <div id="eAud"></div>
+      </div>
+    </div></form>
+    <datalist id="dlTipo"></datalist><datalist id="dlModo"></datalist><datalist id="dlJuz"></datalist><datalist id="dlEmp"></datalist>
+  </div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" form="eForm" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Guardar</button></div>
+</div></div></div>
+
+<!-- Importar -->
+<div class="modal fade" id="mImp" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title"><i class="bi bi-upload me-2"></i>Importar datos</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+    <div id="imInfo"></div>
+    <div class="stats" id="imSt"></div>
+    <div class="form-check mb-2"><input class="form-check-input" type="radio" name="imMod" id="imM1" value="merge" checked><label class="form-check-label fw-semibold" for="imM1">Fusionar <span class="text-muted fw-normal">(recomendado)</span></label><div class="form-text mt-0">Agrega los nuevos y actualiza los que cambiaron. No borra nada.</div></div>
+    <div class="form-check mb-3"><input class="form-check-input" type="radio" name="imMod" id="imM2" value="replace"><label class="form-check-label fw-semibold" for="imM2">Reemplazar todo</label><div class="form-text mt-0">La app queda exactamente igual al archivo.</div></div>
+    <div class="hi mb-0" id="imNota"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" id="imOk">Aplicar importación</button></div>
+</div></div></div>
+
+<!-- Reporte -->
+<div class="modal fade" id="mRep" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title"><i class="bi bi-graph-up me-2"></i>Reporte estadístico</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body">
+    <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+      <div><label class="form-label fw-semibold" for="rEmp">Empleado</label><select id="rEmp" class="form-select"></select></div>
+    </div>
+    <div class="stats" id="rTot"></div>
+    <div class="row g-4">
+      <div class="col-lg-6"><h6 class="fw-bold">Por tipo de proceso</h6><div class="rc"><canvas id="cTipo"></canvas></div></div>
+      <div class="col-lg-6"><h6 class="fw-bold">Por modo de intervención</h6><div class="rc"><canvas id="cModo"></canvas></div></div>
+      <div class="col-lg-6"><h6 class="fw-bold">Por empleado y estado</h6><div class="rc"><canvas id="cEmp"></canvas></div></div>
+      <div class="col-lg-6"><h6 class="fw-bold">Juzgados con más expedientes</h6><div class="rc"><canvas id="cJuz"></canvas></div></div>
+      <div class="col-12"><h6 class="fw-bold">Expedientes según el año de su número</h6><div class="rc"><canvas id="cAnio"></canvas></div></div>
+    </div>
+    <div class="form-text mt-3">El año sale del número del expediente (por ejemplo 185544/<b>2025</b>). Los que no lo traen figuran como «Sin año».</div>
+  </div>
+</div></div></div>
+
+<div class="drop" id="drop"><i class="bi bi-file-earmark-arrow-up me-2"></i>Suelte los archivos JSON (secretarios-def, datos, causas nueva e histórica, defensoría) para importarlos</div>
+<div id="toasts"></div>
+
+<script>
+(function(){'use strict';
+
+/* ========== Configuración ========== */
+const ARCHIVO='secretarios-def_miscausas.json';   // principal: reúne varias secretarías; solo se toman los de PERSONA (campo empleado)
+const ARCHIVO_SDEF='secretarios-def_causas.json';   // las mismas causas en el formato anterior (campo empleadoAsignado)
+const ARCHIVO_SEC='datos.json';          // sistema de gestión: solo los registros de la secretaría de PERSONA
+const ARCHIVO_NUEVA='causas_nueva.json';  // causas del sistema nuevo (solo las de PERSONA)
+const ARCHIVO_HIST='causas_historica.json'; // causas históricas (solo las de PERSONA)
+const ARCHIVO_DEF='causas-defensoria.json'; // causas exportadas de la Defensoría (plano: numCausa, caratula, usuarioAsignado)
+const ARCHIVO_DEF2='causas-2defensoria.json'; // segunda exportación de la Defensoría (mismo formato plano)
+const FUENTES=[ARCHIVO,ARCHIVO_SDEF,ARCHIVO_SEC,ARCHIVO_NUEVA,ARCHIVO_HIST,ARCHIVO_DEF,ARCHIVO_DEF2];
+const ORIG_EXT=['datos','nueva','hist','def','sdef'];  // registros que no vienen de secretarios-def_miscausas.json
+const LS='riveros_app_v1';              // copia local en el navegador (incluye los cambios hechos aquí)
+const PERSONA='Riveros Patricia Soledad'; // ÚNICA persona de este panel: todo registro de otra persona se descarta al leer
+const PANEL='riveros-panel';            // marca de los archivos que exporta este panel
+const EXPORT_EXP='riveros_expedientes.json';
+/* Si la misma causa figura en varios archivos se muestra una sola vez; ante datos distintos gana el origen de menor número */
+const UNIF=['nueva','hist','def','exp','sdef'];
+const RANGO={nueva:0,hist:1,def:2,exp:3,sdef:4};
+const PER=15;
+const TN={tram:'En trámite',aud:'Con audiencias',fin:'Finalizados',arch:'Archivados',todos:'Todos'};
+const CONOCIDAS=['id','numeroCaratula','tipoProceso','estadoProcesal','modoIntervencion','juzgado','empleado','fechaActualizacion','observacionesGenerales','audiencias','actividades','vencimientos','seguimiento','firmaDigital','documentosPresentados','prioridadTarea','estadoDocumental','fechaEstado','origen','secretario','numCausa','diligencias'];
+
+/* ========== Utilidades ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dt=i=>{if(!i)return null;const d=new Date(i);return isNaN(d)?null:d};
+const fmt=i=>{const d=dt(i);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`:'—'};
+const fdia=i=>{const d=dt(i);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`:'—'};
+const fcorta=i=>{const d=dt(i);return d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${String(d.getFullYear()).slice(2)} ${pad(d.getHours())}:${pad(d.getMinutes())}`:'—'};
+const sq=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const cortar=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const hoy0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+function toast(m,t){const d=document.createElement('div');d.className='tt '+(t||'');d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>{d.classList.add('removing');setTimeout(()=>d.remove(),300)},t==='err'?6500:3800)}
+
+/* Corrige textos con doble codificación (p. ej. «AcciÃ³n» → «Acción») */
+const CP1252=[0x20AC,0,0x201A,0x0192,0x201E,0x2026,0x2020,0x2021,0x02C6,0x2030,0x0160,0x2039,0x0152,0,0x017D,0,0,0x2018,0x2019,0x201C,0x201D,0x2022,0x2013,0x2014,0x02DC,0x2122,0x0161,0x203A,0x0153,0,0x017E,0x0178];
+const REV={};CP1252.forEach((u,i)=>{if(u)REV[u]=0x80+i});
+const MOJI=/[\u00c3\u00c2][\u0080-\u00bf\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013-\u203a\u20ac\u2122]/;
+function decUtf8(s){
+  try{const b=Uint8Array.from([...s].map(ch=>{const c=ch.charCodeAt(0);if(c<256)return c;if(REV[c]!==undefined)return REV[c];throw 0}));
+    return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return null}
+}
+function fixStr(s){
+  if(typeof s!=='string'||!MOJI.test(s))return s;
+  const t=decUtf8(s);if(t!==null)return t;
+  /* texto con la codificación mezclada (parte dañada, parte correcta): se corrige solo cada secuencia dañada */
+  return s.replace(new RegExp(MOJI.source,'g'),m=>{const x=decUtf8(m);return x===null?m:x});
+}
+function fixDeep(v){
+  if(typeof v==='string')return fixStr(v);
+  if(Array.isArray(v))return v.map(fixDeep);
+  if(v&&typeof v==='object'){const o={};for(const k in v)o[k]=fixDeep(v[k]);return o}
+  return v;
+}
+/* HTML de las observaciones → texto plano (sin ejecutar nada) */
+function htmlTxt(s){
+  s=String(s??'');
+  if(!/[<&]/.test(s))return s.replace(/\u00a0/g,' ').trim();
+  s=s.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(div|p|li|h\d)>/gi,'\n');
+  const t=new DOMParser().parseFromString(s,'text/html').body.textContent||'';
+  return t.replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function vHtml(v){
+  if(v==null||v==='')return '';
+  if(Array.isArray(v))return v.map(vHtml).filter(Boolean).join('<hr class="my-1">');
+  if(typeof v==='object')return Object.entries(v).filter(([,x])=>x!==''&&x!=null).map(([k,x])=>`<b>${esc(k)}:</b> ${vHtml(x)}`).join('<br>');
+  if(typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)&&dt(v))return fmt(v);
+  return esc(typeof v==='string'?htmlTxt(v):String(v)).replace(/\n/g,'<br>');
+}
+const vacio=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
+function estable(v){
+  if(Array.isArray(v))return '['+v.map(estable).join(',')+']';
+  if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+estable(v[k])).join(',')+'}';
+  return JSON.stringify(v);
+}
+const sinMeta=r=>{const o={...r};delete o.id;delete o.fechaActualizacion;return estable(o)};
+function firma(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return t.length+':'+(h>>>0).toString(36)}
+const nuevoId=()=>'local_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+
+/* ========== Modelo de datos ========== */
+let st={raw:[],rows:[],meta:null,loc:new Set()};
+let flt={tipo:'',emp:'',juz:'',modo:'',anio:'',origen:''}, tab='tram', ord='fecha', busq='', pag=1, cargando=true, pend=null, cur=null, edId=null, resalt=null;
+
+/* «185544/2025 - HECTOR ... S/ Evaluación» → nº y carátula */
+function parseNum(txt){
+  const t=String(txt||'').replace(/\s+/g,' ').trim();
+  const m=t.match(/^[\s"“”']*(?:expte\.?\s*(?:n[º°o]\.?)?\s*)?(\d+(?:\/\d{4})?(?:\s+bis\s+\d+\/\d+)?)[\s"“”':–-]*(.*)$/i);
+  if(!m)return{nro:'',car:t};
+  return{nro:m[1].trim(),car:m[2].replace(/["“”\s]+$/,'').trim()||t};
+}
+/* Si el registro trae su número original (numCausa) y la carátula empieza con él, se usa tal cual (hay números como «942/1993 bis2/12») */
+function parseNumRec(r){
+  const t=String(r.numeroCaratula||'').replace(/\s+/g,' ').trim(),n=typeof r.numCausa==='string'?r.numCausa.replace(/\s+/g,' ').trim():'';
+  if(n&&(t===n||t.startsWith(n+' - ')))return{nro:n,car:t.slice(n.length).replace(/^[\s-]+/,'')||t};
+  return parseNum(r.numeroCaratula);
+}
+function norm(r){
+  const p=parseNumRec(r),ym=p.nro.match(/\/(\d{4})/);
+  const aud=(Array.isArray(r.audiencias)?r.audiencias:[]).map(a=>({f:dt(a&&a.fechaHora),det:htmlTxt(a&&a.detalle)})).filter(a=>a.f).sort((a,b)=>a.f-b.f);
+  const estado=String(r.estadoProcesal||'').trim(),ke=sq(estado);
+  const c={
+    id:r.id,raw:r,orig:ORIG_EXT.includes(r.origen)?r.origen:'exp',nro:p.nro,nnum:parseInt(p.nro,10)||0,anio:ym?+ym[1]:0,car:p.car,
+    tipo:String(r.tipoProceso||'').trim()||'—',modo:String(r.modoIntervencion||'').trim()||'—',
+    juz:String(r.juzgado||'').trim()||'—',emp:String(r.empleado||'').trim()||'—',
+    estado:estado||'Sin estado',ek:/^en tramite/.test(ke)?'tram':/^finaliz/.test(ke)?'fin':/^archiv/.test(ke)?'arch':'otro',
+    upd:dt(r.fechaActualizacion),obs:htmlTxt(r.observacionesGenerales),aud
+  };
+  c.q=sq([c.nro,c.car,c.tipo,c.modo,c.juz,c.emp,c.obs,c.estado,r.dni,r.datosParte,r.datosNnya].join(' '));
+  return c;
+}
+function proxAud(c){const h=hoy0();return c.aud.find(a=>a.f>=h)||null}
+function ultAud(c){const h=hoy0();for(let i=c.aud.length-1;i>=0;i--)if(c.aud[i].f<h)return c.aud[i];return null}
+
+/* Acepta [..] o {expedientes:[..]} y limpia registros inválidos */
+function extraer(j){
+  if(Array.isArray(j))return j;
+  if(j&&typeof j==='object'){
+    for(const k of ['expedientes','causas','data','items','registros'])if(Array.isArray(j[k]))return j[k];
+    const a=Object.values(j).find(Array.isArray);if(a)return a;
+  }
+  throw new Error('se esperaba una lista de expedientes');
+}
+function limpiar(arr){
+  const m=new Map();   // por id: si un registro viene repetido gana el último y conserva su lugar
+  arr.filter(r=>r&&typeof r==='object'&&!Array.isArray(r)&&typeof r.numeroCaratula==='string'&&r.numeroCaratula.trim())
+    .forEach(r=>{const o=fixDeep(r);if(!o.id)o.id=nuevoId();m.set(o.id,o)});
+  const out=[...m.values()];
+  /* Unifica las causas que vienen de varios archivos (miscausas, causas, nueva, histórica y defensoría):
+     la misma causa figura hasta en tres de ellos y no queremos duplicados en el panel.
+     Se conserva el registro de mayor prioridad (RANGO) y se le completan los campos que le faltan. */
+  const idx=new Map(),res=[];
+  out.forEach(r=>{
+    const k=UNIF.includes(r.origen)?clave(r):null;
+    if(k===null){res.push(r);return}
+    if(idx.has(k)){const i=idx.get(k);res[i]=fusionar(res[i],r);return}
+    idx.set(k,res.length);res.push(r);
+  });
+  return res;
+}
+/* Une dos registros de la misma causa: queda el de mayor prioridad y se le completan los campos vacíos con los del otro */
+function fusionar(a,b){
+  const [g,p]=(RANGO[a.origen]??99)<=(RANGO[b.origen]??99)?[a,b]:[b,a],o={...g};
+  for(const k in p){if(k==='id'||k==='origen')continue;if(vacio(o[k])&&!vacio(p[k]))o[k]=p[k]}
+  return o;
+}
+const clave=r=>sq(r.numeroCaratula);
+
+/* Plan de importación: qué es nuevo, qué cambió y qué quedó igual.
+   Los registros editados aquí no se pisan al recargar los archivos (repo=true). */
+function plan(inc,repo){
+  const base=st.raw.slice(),byId=new Map(),byKey=new Map(),tocados=new Set();let n=0,u=0,s=0;
+  base.forEach((r,i)=>{if(r.id)byId.set(r.id,i);byKey.set(clave(r),i)});
+  inc.forEach(r=>{
+    const porId=r.id&&byId.has(r.id);
+    let i=porId?byId.get(r.id):byKey.get(clave(r));
+    if(!porId&&i!==undefined&&tocados.has(i))i=undefined;   // misma carátula pero es otro registro
+    if(i===undefined){base.push(r);i=base.length-1;if(r.id)byId.set(r.id,i);if(!byKey.has(clave(r)))byKey.set(clave(r),i);n++}
+    else if(!tocados.has(i)){
+      const act=base[i],nuevo=(!porId&&UNIF.includes(act.origen)&&UNIF.includes(r.origen))?fusionar(act,r):r;
+      if(sinMeta(act)===sinMeta(nuevo)||(repo&&st.loc.has(act.id)))s++;
+      else{base[i]=nuevo;u++}
+    }
+    tocados.add(i);
+  });
+  const solo=st.raw.length-[...tocados].filter(i=>i<st.raw.length).length;
+  return{fusion:base,n,u,s,solo};
+}
+
+/* ========== Persistencia local ========== */
+/* Se guarda todo el panel y la lista de registros creados o editados aquí (st.loc):
+   si los archivos cambian, esos registros se conservan sobre los datos nuevos. */
+function leerLS(){try{const x=JSON.parse(localStorage.getItem(LS));return x&&Array.isArray(x.raw)?x:null}catch(e){return null}}
+function guardarLS(){
+  try{localStorage.setItem(LS,JSON.stringify({raw:st.raw,meta:st.meta,loc:[...st.loc]}));return true}
+  catch(e){toast('No se pudo guardar una copia en el navegador (espacio lleno). Use «Exportar» para no perder los cambios.','err');return false}
+}
+function aplicar(raw,meta,msg){
+  st.raw=raw;st.meta=meta;st.rows=raw.map(norm);
+  guardarLS();poblar();pag=1;render();
+  if(msg)toast(msg);
+}
+function fuenteTxt(){
+  const m=st.meta;if(!m||!st.rows.length)return 'Sin datos cargados';
+  const loc=st.loc.size?` · ${st.loc.size} con cambios locales`:'';
+  return (m.origen==='archivo'?(m.nombre||ARCHIVO):`Importado: ${m.nombre||'archivo'}`)+` · ${st.rows.length} registros${loc} · ${fmt(m.fecha)}`;
+}
+
+/* ========== Carga automática de los JSON ========== */
+/* secretarios-def_miscausas.json y secretarios-def_causas.json → expedientes de la secretaría (solo los de PERSONA).
+   datos.json     → sistema de gestión («causas»): SOLO se toman los registros de la secretaría de
+                    Riveros Patricia y se adaptan al modelo de expedientes de esta pantalla.
+   causas_nueva / causas_historica / causas-defensoria / causas-2defensoria → solo las asignadas a PERSONA. */
+const ESTADO_GESTION={finalizada:'Finalizado',en_proceso:'En trámite',en_secretaria:'En trámite',devuelto_siged:'Devuelto SIGED',remitido:'Remitido',rechazado:'Rechazado'};
+const sinCargo=s=>String(s||'').split(/\s+[—–-]\s+/)[0].trim();
+/* En datos.json la secretaria figura como «Riveros Patricia» (sin el segundo nombre) */
+const esSec=n=>{const t=sq(n).split(' ');return t.includes('riveros')&&t.includes('patricia')};
+
+/* El nombre del empleado no viene siempre en el registro: se deduce del ID (emp1, emp2…) por mayoría de coincidencias */
+function mapaEmpleados(causas){
+  const v={},sumar=(id,n)=>{if(id&&n){const o=v[id]||(v[id]={});o[n]=(o[n]||0)+1}};
+  causas.forEach(c=>{
+    const n=sinCargo(c.empleadoNombre);
+    if(n)[c.empleadoAsignado,c.empleadoId,c.empleadoOriginal].forEach(id=>sumar(id,n));
+    (Array.isArray(c.historial)?c.historial:[]).forEach(h=>{
+      const m=String(h&&h.accion||'').match(/Asignado\s*\([^)]*\)\s*a\s*(.+?)(?:\s+-\s+|$)/i);
+      if(m)sumar(c.empleadoAsignado||c.empleadoOriginal,sinCargo(m[1]));
+    });
+  });
+  const out={};
+  for(const id in v)out[id]=Object.entries(v[id]).sort((a,b)=>b[1]-a[1])[0][0];
+  return out;
+}
+/* Solo los registros de la secretaria (por nombre o por su secretarioId, que no siempre trae el nombre) */
+function deSecretaria(causas){
+  const ids=new Set(causas.filter(c=>c&&esSec(c.secretarioNombre)&&c.secretarioId).map(c=>c.secretarioId));
+  return causas.filter(c=>c&&(esSec(c.secretarioNombre)||(c.secretarioId&&ids.has(c.secretarioId))));
+}
+function adaptarCausa(c,nombres){
+  const numero=String(c.numero||'').trim();
+  if(!numero)return null;
+  const tipo=String(c.tipo||c.tipoAsignacion||'Sin tipo').trim();
+  const parte=typeof c.datosParte==='string'?c.datosParte.trim():'';
+  const est=String(c.estado||'').toLowerCase();
+  const r={
+    id:'datos_'+String(c.id||numero),origen:'datos',secretario:PERSONA,
+    numeroCaratula:numero+' - '+(parte?parte+' S/ '+tipo:tipo),
+    tipoProceso:tipo,
+    estadoProcesal:ESTADO_GESTION[est]||(est?est.replace(/_/g,' ').replace(/^./,x=>x.toUpperCase()):'En trámite'),
+    modoIntervencion:String(c.modoIntervencion||'').trim(),
+    juzgado:'',
+    empleado:sinCargo(c.empleadoNombre)||nombres[c.empleadoAsignado||c.empleadoId||c.empleadoOriginal]||'',
+    fechaActualizacion:c.fechaFinalizacion||c.fechaResolucionEmpleado||c.fechaAsignacion||c.fechaPaseSecretario||'',
+    observacionesGenerales:String(c.observaciones||c.observacionPase||''),
+    audiencias:c.fechaHoraGesell?[{fechaHora:c.fechaHoraGesell,detalle:'Cámara Gesell'}]:[],
+    actividades:Array.isArray(c.historial)?c.historial:[],
+    vencimientos:c.fechaLimite?[{fecha:c.fechaLimite,detalle:'Fecha límite'}]:[],
+    seguimiento:Array.isArray(c.justificaciones)?c.justificaciones:[],
+    firmaDigital:[],documentosPresentados:'',prioridadTarea:'',estadoDocumental:'',fechaEstado:'',
+    estadoGestion:c.estado||''
+  };
+  ['dni','operador','fechaPaseSecretario','fechaFinalizacion','dependenciaRemision','tipoEscrito','motivoAccion'].forEach(k=>{if(c[k])r[k]=c[k]});
+  return r;
+}
+/* ========== Causas del sistema nuevo (causas_nueva.json y causas_historica.json) ========== */
+/* Cada registro viene como {id, data:{numCausa, caratula, usuarioAsignado…}}. SOLO se toman los asignados a
+   Riveros Patricia Soledad (campo usuarioAsignado) y se adaptan al modelo de expedientes de esta pantalla. */
+const mismaPersona=(a,b)=>{const k=t=>sq(t).split(' ').sort().join(' ');return !!k(a)&&k(a)===k(b)};
+const esTs=v=>!!v&&typeof v==='object'&&typeof v.seconds==='number';
+/* Timestamp {seconds}, texto ISO o vacío → {d:'AAAA-MM-DD',h:'HH:MM'|''}.
+   Fechas de registro: instante real, la hora se toma en Argentina (UTC-3).
+   Audiencias (pared=true): el sistema guarda la hora escrita como si fuera UTC (coincide con secretarios-def_miscausas.json), por eso se lee sin restar.
+   00:00 UTC es «solo fecha». */
+function fechaCausa(v,pared){
+  try{
+    if(esTs(v)){
+      const s=v.seconds;if(s%86400===0)return{d:new Date(s*1000).toISOString().slice(0,10),h:''};
+      const w=new Date((s-(pared?0:10800))*1000).toISOString(),h=w.slice(11,16);
+      return{d:w.slice(0,10),h:h==='00:00'?'':h};
+    }
+    const m=typeof v==='string'&&v.trim().match(/^(\d{4}-\d\d-\d\d)(?:[T ](\d\d:\d\d))?/);
+    return m?{d:m[1],h:m[2]||''}:null;
+  }catch(e){return null}
+}
+const fIso=f=>f?f.d+'T'+(f.h||'00:00'):'';
+const fVista=f=>f?(f.h?f.d+'T'+f.h:f.d.split('-').reverse().join('/')):'';
+const convTs=v=>esTs(v)?fVista(fechaCausa(v)):Array.isArray(v)?v.map(convTs):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,convTs(x)])):v;
+const listaDe=v=>Array.isArray(v)?v:(v?[v]:[]);
+function adaptarCausaNueva(id,d,origen){
+  const numero=String(d.numCausa??'').replace(/\s+/g,' ').replace(/[\s:;,.]+$/,'').trim();
+  if(!numero)return null;
+  const car=String(d.caratula??'').replace(/\s+/g,' ').trim(),txt=k=>String(d[k]??'').trim();
+  const aud=listaDe(d.audiencias).map(a=>fIso(fechaCausa(a,true))).filter(Boolean).map(f=>({fechaHora:f,detalle:''}));   // ignora valores que no son fechas
+  const g=fIso(fechaCausa(d.audienciaGesell,true));if(g)aud.push({fechaHora:g,detalle:'Cámara Gesell'});
+  const venc=[['vencimiento','Vencimiento'],['vencimientoRecursos','Vencimiento de recursos']].map(([k,t])=>({fecha:fVista(fechaCausa(d[k])),detalle:t})).filter(x=>x.fecha);
+  const r={
+    id:origen+'_'+String(id||numero),origen,numCausa:numero,
+    numeroCaratula:car?numero+' - '+car:numero,
+    tipoProceso:txt('tipoProceso'),estadoProcesal:txt('estado'),modoIntervencion:txt('intervencion'),juzgado:txt('juzgado'),empleado:txt('usuarioAsignado'),
+    fechaActualizacion:fIso(fechaCausa(d.fechaRegistro)),
+    observacionesGenerales:String(d.observaciones??''),
+    audiencias:aud,vencimientos:venc,diligencias:convTs(listaDe(d.diligencias)),prioridadTarea:txt('prioridad')
+  };
+  const ex={datosNnya:txt('datosNnya'),nnyaGesell:txt('nnyaGesell'),fechaInicio:fVista(fechaCausa(d.fechaInicio)),fechaPase:fVista(fechaCausa(d.fechaPase)),
+    recursos:txt('recursos'),recursosContestacion:txt('recursosContestacion'),estadoRecursos:txt('estadoRecursos'),costasFavor:txt('costasFavor'),detalleCostas:txt('detalleCostas'),
+    costasItems:convTs(listaDe(d.costasItems)),fechaCostas:fVista(fechaCausa(d.fechaCostas))};
+  for(const k in ex)if(!vacio(ex[k]))r[k]=ex[k];
+  return r;
+}
+const listaCausas=j=>Array.isArray(j)?j:(j&&typeof j==='object'&&Array.isArray(j.causas)?j.causas:null);
+function esCausas(j){
+  const l=listaCausas(j);
+  return !!l&&l.length>0&&l.slice(0,50).every(x=>x&&typeof x==='object'&&x.data&&typeof x.data==='object'&&'numCausa' in x.data);
+}
+function convertirCausas(j,nombre){
+  const lista=listaCausas(j),origen=/hist/i.test(nombre)?'hist':'nueva',arr=[];
+  lista.forEach(x=>{if(x&&x.data&&mismaPersona(x.data.usuarioAsignado,PERSONA)){const r=adaptarCausaNueva(x.id,x.data,origen);if(r)arr.push(r)}});
+  return{arr,origen,total:lista.length,usuarios:[...new Set(lista.map(x=>x&&x.data&&String(x.data.usuarioAsignado||'').trim()).filter(Boolean))]};
+}
+/* ========== Causas de la Defensoría (causas-defensoria.json) ========== */
+/* Array plano: {id, numCausa, caratula, usuarioAsignado…} (causas-defensoria.json y causas-2defensoria.json). SOLO se toman los
+   asignados a Riveros Patricia Soledad (campo usuarioAsignado). Reutiliza el adaptador de causas nuevas. */
+function esDefensoria(j){
+  const l=listaCausas(j);
+  if(!l||!l.length)return false;
+  return l.slice(0,50).every(x=>x&&typeof x==='object'&&
+    typeof x.numCausa==='string'&&
+    'usuarioAsignado' in x&&
+    !('data' in x)&&
+    !('numeroCaratula' in x));
+}
+function convertirDefensoria(j){
+  const lista=listaCausas(j),arr=[];
+  lista.forEach(x=>{
+    if(x&&mismaPersona(x.usuarioAsignado,PERSONA)){
+      const r=adaptarCausaNueva(x.id,x,'def');
+      if(r)arr.push(r);
+    }
+  });
+  return{arr,origen:'def',total:lista.length,usuarios:[...new Set(lista.map(x=>x&&String(x.usuarioAsignado||'').trim()).filter(Boolean))]};
+}
+/* ========== Archivos de secretarios-def ========== */
+/* Cada archivo reúne los registros de varias secretarías. SOLO se toman los de PERSONA:
+   · secretarios-def_miscausas.json → campo «empleado»; ya viene en el modelo de expedientes de esta pantalla.
+   · secretarios-def_causas.json    → campo «empleadoAsignado»; formato anterior (expediente, situacionProcesal, documentacion…). */
+function esSdef(j){
+  const l=listaCausas(j);
+  return !!l&&l.length>0&&l.slice(0,50).every(x=>x&&typeof x==='object'&&typeof x.expediente==='string'&&'empleadoAsignado' in x&&!('numeroCaratula' in x)&&!('data' in x));
+}
+function adaptarSdef(x){
+  const exp=String(x.expediente||x.caratula||'').replace(/\s+/g,' ').trim(),txt=k=>String(x[k]??'').trim();
+  if(!exp)return null;
+  return{
+    id:'sdef_'+String(x.id||exp),origen:'sdef',
+    numeroCaratula:exp,tipoProceso:txt('tipoProceso'),estadoProcesal:txt('estadoProcesal'),modoIntervencion:txt('modoIntervencion'),juzgado:txt('juzgado'),empleado:txt('empleadoAsignado'),
+    fechaActualizacion:txt('fechaActualizacion'),observacionesGenerales:String(x.situacionProcesal??''),
+    audiencias:listaDe(x.audiencias),vencimientos:listaDe(x.vencimientos),actividades:[...listaDe(x.historial),...listaDe(x.otrasActividades)],
+    seguimiento:[],firmaDigital:[],documentosPresentados:String(x.documentacion??''),prioridadTarea:'',estadoDocumental:'',fechaEstado:''
+  };
+}
+function convertirSdef(j){
+  const lista=listaCausas(j),arr=[];
+  lista.forEach(x=>{if(x&&mismaPersona(x.empleadoAsignado,PERSONA)){const r=adaptarSdef(x);if(r)arr.push(r)}});
+  return{arr,total:lista.length,usuarios:[...new Set(lista.map(x=>x&&String(x.empleadoAsignado||'').trim()).filter(Boolean))]};
+}
+/* Lista de expedientes (secretarios-def_miscausas.json o un archivo exportado por este panel).
+   Un archivo ajeno se filtra por «empleado»: lo de otras personas no entra; el que exporta este panel (marca PANEL) ya es de PERSONA. */
+function convertirExp(j){
+  const propio=!!j&&!Array.isArray(j)&&typeof j==='object'&&j.panel===PANEL,l=extraer(j);
+  const arr=propio?l:l.filter(r=>r&&typeof r==='object'&&mismaPersona(r.empleado,PERSONA)).map(r=>({...r,origen:'exp'}));
+  return{arr,propio,total:l.length,usuarios:[...new Set(l.map(r=>r&&typeof r==='object'?String(r.empleado||'').trim():'').filter(Boolean))]};
+}
+/* Estado de la carga: un solo mensaje («Carga completada» en verde / «Fallo de carga» en rojo).
+   ARCH guarda el resultado de cada archivo; si alguno falla, el detalle queda en el texto emergente del mensaje. */
+const ARCH={};
+function pintarEstado(){
+  const k=Object.keys(ARCH);
+  if(!k.length){$('estArch').innerHTML='';return}
+  const fallos=k.filter(n=>!ARCH[n].ok),ok=!fallos.length;
+  $('estArch').innerHTML=`<span class="ec ${ok?'ok':'no'}"${ok?'':` title="${esc(fallos.map(n=>n+': '+ARCH[n].txt).join('\n'))}"`}><i class="bi ${ok?'bi-check-circle-fill':'bi-x-circle-fill'}"></i>${ok?'Carga completada':'Fallo de carga'}</span>`
+    +(ok?'':`<button class="btn-t" id="estElegir"><i class="bi bi-folder2-open"></i> Elegir los archivos a mano</button>`);
+}
+/* ¿El JSON es del sistema de gestión (causas) o una lista de expedientes? Se reconoce por su estructura, no por el nombre */
+function esDatos(j){
+  if(Array.isArray(j))return j.length>0&&j.slice(0,50).every(x=>x&&typeof x==='object'&&'numero' in x&&!('numeroCaratula' in x));
+  return !!(j&&typeof j==='object'&&j.causas&&typeof j.causas==='object');
+}
+function convertirDatos(j){
+  const causas=Array.isArray(j)?j:Array.isArray(j.causas)?j.causas:Object.entries(j.causas).map(([k,v])=>v&&typeof v==='object'&&!v.id?{...v,id:k}:v);
+  const propias=deSecretaria(causas),nombres=mapaEmpleados(propias),arr=[];
+  propias.forEach(c=>{const r=adaptarCausa(c,nombres);if(r)arr.push(r)});
+  return{arr,total:causas.length,secs:[...new Set(causas.map(c=>c&&c.secretarioNombre).filter(Boolean))]};
+}
+const sinCoinc=(total,us)=>`ninguna de las ${total} causas está asignada a ${PERSONA} (usuarios en el archivo: ${us.slice(0,6).join(', ')||'ninguno'}${us.length>6?'…':''})`;
+function procesarJson(nombre,json){
+  if(esCausas(json)){
+    const c=convertirCausas(json,nombre);
+    return{tipo:'causas',origen:c.origen,arr:c.arr,ok:c.arr.length>0,
+      txt:c.arr.length?`${c.arr.length} de ${c.total} causas (asignadas a ${PERSONA})`:sinCoinc(c.total,c.usuarios)};
+  }
+  if(esDefensoria(json)){
+    const c=convertirDefensoria(json);
+    return{tipo:'def',origen:'def',arr:c.arr,ok:c.arr.length>0,
+      txt:c.arr.length?`${c.arr.length} de ${c.total} causas (asignadas a ${PERSONA})`:sinCoinc(c.total,c.usuarios)};
+  }
+  if(esSdef(json)){
+    const c=convertirSdef(json);
+    return{tipo:'sdef',arr:c.arr,ok:c.arr.length>0,
+      txt:c.arr.length?`${c.arr.length} de ${c.total} causas (asignadas a ${PERSONA})`:sinCoinc(c.total,c.usuarios)};
+  }
+  if(esDatos(json)){
+    const d=convertirDatos(json);
+    return{tipo:'datos',arr:d.arr,ok:d.arr.length>0,
+      txt:d.arr.length?`${d.arr.length} de ${d.total} causas (secretaria ${PERSONA})`:`ninguna de las ${d.total} causas es de ${PERSONA} (secretarios en el archivo: ${d.secs.join(', ')||'ninguno'})`};
+  }
+  const e=convertirExp(json);
+  return{tipo:'exp',arr:e.arr,ok:e.arr.length>0,
+    txt:e.arr.length?(e.propio?`${e.arr.length} expedientes (exportados por este panel)`:`${e.arr.length} de ${e.total} expedientes (de ${PERSONA})`):sinCoinc(e.total,e.usuarios)};
+}
+async function leerJsonRemoto(nombre){
+  let r=null,ult=null;
+  for(const url of [nombre+'?_='+Date.now(),nombre]){      // 2º intento sin parámetro, por si el servidor no lo admite
+    try{r=await fetch(url,{cache:'no-store'});if(r.ok)break;ult=new Error(`HTTP ${r.status}: no se encontró ${nombre} junto a index.html`);r=null}
+    catch(e){r=null;ult=new Error(location.protocol==='file:'?'el navegador bloquea la lectura automática con la página abierta como archivo (file://)':'no se pudo descargar (¿servidor, ruta o conexión?)')}
+  }
+  if(!r)throw ult;
+  const t=await r.text();
+  if(/^\s*</.test(t))throw new Error(`el servidor devolvió una página web en vez del JSON (¿falta ${nombre} en la carpeta?)`);
+  let json;try{json=JSON.parse(t.replace(/^\uFEFF/,''))}catch(e){throw new Error('JSON inválido o incompleto: '+e.message)}
+  return{nombre,json,sig:firma(t)};
+}
+async function traerArchivo(){
+  const nom=FUENTES,res=await Promise.allSettled(nom.map(leerJsonRemoto));
+  const A={exp:[],sdef:[],datos:[],nueva:[],hist:[],def:[]},sigs=[],leido=nom.map(()=>false);
+  res.forEach((x,i)=>{
+    if(x.status!=='fulfilled'){ARCH[nom[i]]={ok:false,txt:(x.reason&&x.reason.message)||'no se pudo leer'};sigs.push(nom[i]+':no-disponible');return}
+    leido[i]=true;sigs.push(nom[i]+':'+x.value.sig);
+    try{
+      const p=procesarJson(nom[i],x.value.json);
+      ARCH[nom[i]]={ok:p.ok,txt:p.txt};
+      A[p.tipo==='causas'?p.origen:p.tipo].push(...p.arr);
+    }
+    catch(e){ARCH[nom[i]]={ok:false,txt:'estructura no reconocida: '+(e.message||'')}}
+  });
+  if(!leido.some(Boolean))throw new Error(res.map(x=>x.reason&&x.reason.message).filter(Boolean).join(' · ')||'No se pudieron leer los archivos JSON');
+  return{arr:[...A.datos,...A.exp,...A.sdef,...A.nueva,...A.hist,...A.def],sig:firma(sigs.join('|')),fuentes:leido,
+    n:{exp:A.exp.length,sdef:A.sdef.length,datos:A.datos.length,nueva:A.nueva.length,hist:A.hist.length,def:A.def.length}};
+}
+async function iniciar(){
+  cargando=true;render();
+  const ls=leerLS();let f=null,err=null;
+  try{f=await traerArchivo()}catch(e){err=e}
+  cargando=false;
+  if(f){
+    const completa=f.fuentes.every(Boolean);
+    if(ls&&(!completa||(ls.meta&&ls.meta.fileSig===f.sig))){
+      st.loc=new Set(ls.loc||[]);aplicar(ls.raw,ls.meta);
+    }else{
+      const ok=limpiar(f.arr),loc=new Set(ls&&ls.loc||[]),mant=new Set();let raw=ok;
+      if(ls&&loc.size){
+        raw=ok.slice();const pos=new Map(raw.map((r,i)=>[r.id,i]));
+        ls.raw.forEach(r=>{
+          if(!loc.has(r.id))return;
+          if(pos.has(r.id))raw[pos.get(r.id)]=r;else{pos.set(r.id,raw.length);raw.push(r)}
+          mant.add(r.id);
+        });
+      }
+      st.loc=mant;
+      const lei=FUENTES.filter((n,i)=>f.fuentes[i]),fuentes=lei.length===FUENTES.length?`${FUENTES.length} archivos JSON`:lei.join(' + '),rep=f.arr.length-ok.length;
+      aplicar(raw,{origen:'archivo',nombre:fuentes,fecha:new Date().toISOString(),fileSig:f.sig},
+        raw.length?`Cargados ${raw.length} registros de ${PERSONA} (${fuentes})`+(rep>0?` · ${rep} repetidos entre archivos se unificaron`:'')+(mant.size?` · ${mant.size} con cambios locales conservados`:''):null);
+      if(!raw.length)toast('Los JSON no contienen registros válidos','err');
+    }
+    if(!completa){const nm=FUENTES.find((n,i)=>!f.fuentes[i]);toast(`Aviso: no se pudo cargar ${nm}: ${(ARCH[nm]&&ARCH[nm].txt)||'error'}. `+(ls?'Se muestran los últimos datos guardados en este navegador.':'Se cargaron los archivos disponibles; use «Elegir los archivos a mano».'),'err')}
+    else{const vac=FUENTES.filter(n=>ARCH[n]&&!ARCH[n].ok);if(vac.length)toast(`${vac.join(' y ')} no tiene${vac.length>1?'n':''} registros de ${PERSONA}.`,'err')}
+  }else if(ls){
+    st.loc=new Set(ls.loc||[]);aplicar(ls.raw,ls.meta);
+    toast(`No se pudieron leer los JSON (${err.message}). Se muestran los últimos datos guardados en este navegador.`,'err');
+  }else{
+    const mot=location.protocol==='file:'
+      ?'La página está abierta como archivo local y el navegador bloquea la lectura automática de los JSON. Abra la carpeta con un servidor local (por ejemplo, Live Server) o publíquela en un servidor web.'
+      :`No se pudieron leer los archivos JSON (${esc(err.message)}). Verifique que ${FUENTES.join(', ')} estén en la misma carpeta que index.html.`;
+    $('vacioMotivo').innerHTML=mot;$('vacioMotivo').style.display='';
+    render();
+  }
+}
+
+/* ========== Importar ========== */
+async function leerArchivos(fs){
+  const arr=[],noms=[],hash={};
+  for(const f of fs){
+    try{
+      const t=await f.text(),p=procesarJson(f.name,JSON.parse(t.replace(/^\uFEFF/,'')));
+      ARCH[f.name]={ok:p.ok,txt:p.txt};hash[f.name]=firma(t);
+      if(p.ok){arr.push(...p.arr);noms.push(f.name)}else toast(`«${f.name}»: ${p.txt}`,'err');
+    }catch(e){ARCH[f.name]={ok:false,txt:e.message||'JSON inválido'};toast(`No se pudo leer «${f.name}»: ${e.message||'JSON inválido'}`,'err')}
+  }
+  pintarEstado();
+  if(!arr.length)return;
+  /* Los JSON de la carpeta cargados a mano se tratan como los de la carpeta; cualquier otro archivo (p. ej. un respaldo) como cambios locales */
+  const repo=noms.every(n=>FUENTES.includes(n));
+  const sig=firma(FUENTES.map(n=>n+':'+(hash[n]||'no-disponible')).join('|'));
+  prepararImport(arr,noms.join(' + '),repo,sig);
+}
+function prepararImport(arr,nombre,repo,sig){
+  const ok=limpiar(arr),inval=arr.length-ok.length;
+  if(!ok.length){toast('El archivo no tiene expedientes válidos (cada uno necesita «numeroCaratula»).','err');return}
+  pend={inc:ok,nombre,repo,sig};
+  if(!st.raw.length){
+    if(!repo)ok.forEach(r=>st.loc.add(r.id));
+    aplicar(ok,{origen:repo?'archivo':'importado',nombre,fecha:new Date().toISOString(),fileSig:repo?sig:(st.meta&&st.meta.fileSig)||''},`${ok.length} expedientes importados`);
+    return;
+  }
+  const p=plan(ok,repo);pend.p=p;
+  $('imInfo').innerHTML=`<div class="hi"><strong>${esc(nombre)}</strong><small>${ok.length} expedientes válidos${inval?` · ${inval} ignorados (sin carátula)`:''}</small></div>`;
+  $('imSt').innerHTML=[['Nuevos',p.n],['Actualizados',p.u],['Sin cambios',p.s],['Solo en la app',p.solo]].map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('imM1').checked=true;notaImp();
+  bootstrap.Modal.getOrCreateInstance($('mImp')).show();
+}
+function notaImp(){
+  const p=pend.p,rep=$('imM2').checked;
+  $('imNota').innerHTML=rep
+    ?`La base quedará con los <b>${pend.inc.length}</b> del archivo.${p.solo?` Se descartan <b>${p.solo}</b> que hoy están en la app y no en el archivo.`:''}`
+    :`Se agregan <b>${p.n}</b> y se actualizan <b>${p.u}</b>.${p.solo?` Los <b>${p.solo}</b> que no figuran en el archivo se conservan.`:''} Total resultante: <b>${p.fusion.length}</b>.`;
+}
+$('imM1').onchange=$('imM2').onchange=()=>{if(pend)notaImp()};
+$('imOk').onclick=()=>{
+  if(!pend)return;
+  const rep=$('imM2').checked,raw=rep?pend.inc:pend.p.fusion;
+  if(rep)st.loc=new Set();
+  if(!pend.repo)pend.inc.forEach(r=>st.loc.add(r.id));
+  const sig=pend.repo?pend.sig:(st.meta&&st.meta.fileSig)||'';
+  aplicar(raw,{origen:(pend.repo&&rep)?'archivo':'importado',nombre:pend.nombre,fecha:new Date().toISOString(),fileSig:sig},
+    rep?`Datos reemplazados: ${raw.length} expedientes`:`Importación aplicada: ${pend.p.n} nuevos, ${pend.p.u} actualizados`);
+  bootstrap.Modal.getInstance($('mImp')).hide();pend=null;
+};
+async function recargar(){
+  try{const f=await traerArchivo();pintarEstado();prepararImport(f.arr,FUENTES.join(' + '),true,f.sig)}
+  catch(e){pintarEstado();toast(location.protocol==='file:'?'Abra la carpeta con un servidor local para leer automáticamente los JSON.':`No se pudieron leer los JSON: ${e.message}`,'err')}
+}
+function exportar(modo){
+  if(!st.raw.length){toast('No hay datos para exportar','err');return}
+  const todo=modo==='todo';
+  /* «exp» = los expedientes (sin los registros de gestión de datos.json); «todo» = respaldo completo del panel.
+     Los archivos llevan la marca PANEL: al volver a importarlos se reconocen como propios. */
+  const L=todo?st.raw:st.raw.filter(r=>r.origen!=='datos');
+  if(!L.length){toast('No hay expedientes para exportar','err');return}
+  const nombre=todo?`riveros_respaldo_${new Date().toISOString().slice(0,10)}.json`:EXPORT_EXP;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({panel:PANEL,fecha:new Date().toISOString(),expedientes:L},null,2)],{type:'application/json'}));
+  a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(`${L.length} registros exportados en ${nombre}`);
+}
+
+/* ========== Filtros, grupos y orden ========== */
+const hayFiltro=()=>Object.values(flt).some(Boolean)||busq.trim()!=='';
+function base(){const f=flt;return st.rows.filter(c=>(!f.tipo||c.tipo===f.tipo)&&(!f.emp||c.emp===f.emp)&&(!f.juz||c.juz===f.juz)&&(!f.modo||c.modo===f.modo)&&(!f.anio||String(c.anio)===f.anio)&&(!f.origen||c.orig===f.origen))}
+function grupos(L){
+  const g={tram:[],aud:[],fin:[],arch:[],todos:L};
+  L.forEach(c=>{if(c.ek==='tram')g.tram.push(c);else if(c.ek==='fin')g.fin.push(c);else if(c.ek==='arch')g.arch.push(c);if(c.aud.length)g.aud.push(c)});
+  return g;
+}
+const coincide=(c,q)=>{const n=sq(q);return !n||n.split(' ').every(w=>c.q.includes(w))};
+function ordenar(L){
+  const por={
+    fecha:(a,b)=>((b.upd?+b.upd:-Infinity)-(a.upd?+a.upd:-Infinity))||(b.anio-a.anio)||(b.nnum-a.nnum),
+    nro:(a,b)=>(b.anio-a.anio)||(b.nnum-a.nnum),
+    az:(a,b)=>a.car.localeCompare(b.car,'es'),
+    aud:(a,b)=>{
+      const g=c=>proxAud(c)?0:ultAud(c)?1:2,ga=g(a),gb=g(b);if(ga!==gb)return ga-gb;
+      if(ga===0)return proxAud(a).f-proxAud(b).f;
+      if(ga===1)return ultAud(b).f-ultAud(a).f;
+      return (b.anio-a.anio)||(b.nnum-a.nnum);
+    }
+  }[ord];
+  return [...L].sort(por);
+}
+const cnt=(L,f)=>{const m=new Map();L.forEach(c=>{const v=f(c);m.set(v,(m.get(v)||0)+1)});return m};
+function llenar(id,key,todos,m,ordFn){
+  const ks=[...m.keys()].sort(ordFn||((a,b)=>m.get(b)-m.get(a)||String(a).localeCompare(String(b),'es')));
+  $(id).innerHTML=`<option value="">${todos}</option>`+ks.map(k=>`<option value="${esc(k)}">${esc(k===0?'Sin año':k)} (${m.get(k)})</option>`).join('');
+  if(ks.map(String).includes(flt[key]))$(id).value=flt[key];else{flt[key]='';$(id).value=''}
+}
+function poblar(){
+  llenar('fTipo','tipo','Todos los procesos',cnt(st.rows,c=>c.tipo));
+  llenar('fEmp','emp','Todos los empleados',cnt(st.rows,c=>c.emp),(a,b)=>String(a).localeCompare(String(b),'es'));
+  llenar('fJuz','juz','Todos los juzgados',cnt(st.rows,c=>c.juz));
+  llenar('fModo','modo','Toda intervención',cnt(st.rows,c=>c.modo));
+  llenar('fAnio','anio','Todos los años',cnt(st.rows,c=>c.anio),(a,b)=>(b||-1)-(a||-1));
+  const mo=cnt(st.rows,c=>c.orig);
+  $('fOrig').innerHTML='<option value="">Todo origen</option>'+[['exp','Expedientes'],['datos','Gestión de Secretaría'],['nueva','Causas nuevas'],['hist','Causas históricas'],['def','Defensoría'],['sdef','Secretaría · causas']].filter(([k])=>mo.has(k)).map(([k,l])=>`<option value="${k}">${l} (${mo.get(k)})</option>`).join('');
+  if(flt.origen&&mo.has(flt.origen))$('fOrig').value=flt.origen;else{flt.origen='';$('fOrig').value=''}
+}
+
+/* ========== Render ========== */
+function estadoCell(c){
+  const e=c.ek==='tram'?'<span class="age ok">En trámite</span>':c.ek==='fin'?'<span class="chip">Finalizado</span>':c.ek==='arch'?'<span class="age mut">Archivado</span>':`<span class="chip">${esc(c.estado)}</span>`;
+  const p=proxAud(c),u=ultAud(c);
+  const a=p?`<small class="dir"><i class="bi bi-calendar-event me-1"></i>Audiencia ${fcorta(p.f)}</small>`:(u?`<small>Última audiencia ${fcorta(u.f)}</small>`:'');
+  return e+a;
+}
+function render(){
+  pintarEstado();
+  $('fuente').textContent=cargando?'Cargando datos…':fuenteTxt();
+  const hay=st.rows.length>0;
+  $('carga').style.display=cargando?'':'none';
+  $('vacio').style.display=(!cargando&&!hay)?'flex':'none';
+  $('main').style.display=(!cargando&&hay)?'block':'none';
+  $('btnExp').disabled=!hay;
+  if(cargando||!hay)return;
+
+  const B=base(),g=grupos(B);
+  const nProx=B.filter(proxAud).length,nObs=B.filter(c=>c.obs).length;
+  $('stats').innerHTML=
+    `<div class="stat hero"><b>${B.length}</b><span>expedientes cargados · ${g.tram.length} en trámite${Object.values(flt).some(Boolean)?` · según los filtros (de ${st.rows.length} en total)`:''}</span></div>`+
+    [[nProx,'Audiencias próximas'],[g.aud.length,'Con audiencias'],[g.fin.length,'Finalizados'],[g.arch.length,'Archivados'],[nObs,'Con observaciones']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('tabs').innerHTML=Object.keys(TN).map(t=>`<button data-t="${t}" class="${t===tab?'on':''}">${TN[t]}<i>${g[t].length}</i></button>`).join('');
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.o===ord));
+  $('fClr').disabled=!hayFiltro();
+
+  const L=ordenar(g[tab].filter(c=>coincide(c,busq)));
+  const tot=L.length,pgs=Math.max(1,Math.ceil(tot/PER));if(pag>pgs)pag=pgs;
+  const it=L.slice((pag-1)*PER,pag*PER);
+  const msg={tram:'No hay expedientes en trámite.',aud:'No hay expedientes con audiencias.',fin:'No hay expedientes finalizados.',arch:'No hay expedientes archivados.',todos:'No hay expedientes.'}[tab];
+  $('tbl').innerHTML=it.length?`<table><thead><tr><th>Fecha del registro</th><th>Expediente</th><th>Tipo y modo</th><th>Juzgado</th><th>Empleado</th><th>Estado</th><th>Observaciones</th><th></th></tr></thead><tbody>${it.map(c=>`<tr data-rid="${esc(c.id)}" class="${c.id===resalt?'hl':''}">
+    <td style="white-space:nowrap"><strong>${fdia(c.upd)}</strong></td>
+    <td class="cx"><strong>${esc(c.nro||'s/n')}</strong>${BADGE[c.orig]?`<span class="src" title="${esc(BADGE[c.orig][1])}">${BADGE[c.orig][0]}</span>`:''}<small title="${esc(c.car)}">${esc(cortar(c.car,110))}</small></td>
+    <td>${esc(c.tipo)}<small>${esc(c.modo)}</small></td>
+    <td>${esc(c.juz)}</td>
+    <td>${esc(c.emp)}</td>
+    <td>${estadoCell(c)}</td>
+    <td>${c.obs?`<small title="${esc(c.obs)}">${esc(cortar(c.obs.replace(/\s+/g,' '),60))}</small>`:'<small>—</small>'}</td>
+    <td><div class="ac"><button class="go" data-v="${esc(c.id)}" title="Ver detalle" aria-label="Ver detalle"><i class="bi bi-eye"></i></button><button data-e="${esc(c.id)}" title="Editar" aria-label="Editar"><i class="bi bi-pencil"></i></button><button data-pf="${esc(c.id)}" title="Imprimir ficha" aria-label="Imprimir ficha"><i class="bi bi-printer"></i></button><button data-c="${esc(c.id)}" title="Copiar número" aria-label="Copiar número"><i class="bi bi-clipboard"></i></button></div></td></tr>`).join('')}</tbody></table>`
+    :`<div class="empty"><i class="bi bi-inbox fs-3 d-block mb-2"></i>${hayFiltro()?'Sin resultados para la búsqueda o los filtros.':msg}</div>`;
+  $('pg').innerHTML=`<span>${tot?(pag-1)*PER+1:0}–${Math.min(pag*PER,tot)} de ${tot}</span><span>Página ${pag} de ${pgs}<button data-p="-1" ${pag<=1?'disabled':''} aria-label="Anterior">‹</button><button data-p="1" ${pag>=pgs?'disabled':''} aria-label="Siguiente">›</button></span>`;
+}
+
+/* ========== Detalle ========== */
+const ETQ={datosNnya:'Datos de NNyA',nnyaGesell:'NNyA en Cámara Gesell',fechaInicio:'Fecha de inicio',fechaPase:'Fecha de pase',recursos:'Recursos',recursosContestacion:'Contestación de recursos',estadoRecursos:'Estado de recursos',costasFavor:'Costas a favor',detalleCostas:'Detalle de costas',costasItems:'Costas',fechaCostas:'Fecha de costas',dni:'DNI',operador:'Operador',estadoGestion:'Estado en gestión',fechaPaseSecretario:'Ingreso a Secretaría',fechaFinalizacion:'Finalizado el',dependenciaRemision:'Dependencia de remisión',tipoEscrito:'Tipo de escrito',motivoAccion:'Motivo de la acción'};
+const ORIGEN={exp:'Expediente (secretarios-def_miscausas.json)',datos:'Gestión de Secretaría (datos.json)',nueva:'Causa nueva (causas_nueva.json)',hist:'Causa histórica (causas_historica.json)',def:'Causa de la Defensoría (causas-defensoria.json / causas-2defensoria.json)',sdef:'Causa de Secretaría (secretarios-def_causas.json)'};
+const BADGE={datos:['Gestión','Registro de gestión de Secretaría (datos.json)'],nueva:['Nueva','Causa de causas_nueva.json'],hist:['Histórica','Causa de causas_historica.json'],def:['Defensoría','Causa de causas-defensoria.json / causas-2defensoria.json'],sdef:['Secretaría','Causa de secretarios-def_causas.json']};
+function detalleHtml(c){
+  const r=c.raw,camp=(l,v)=>`<div><span>${l}</span><b>${esc(v||'—')}</b></div>`,h0=hoy0();
+  let h=`<div class="mb-3"><strong>${esc(c.car)}</strong></div><div class="dl">${camp('Tipo de proceso',c.tipo)}${camp('Modo de intervención',c.modo)}${camp('Juzgado',c.juz)}${camp('Empleado',c.emp)}${camp('Estado procesal',c.estado)}${camp('Actualizado',c.upd?fmt(c.upd):'')}${camp('Origen',ORIGEN[c.orig])}${r.secretario?camp('Secretario/a',r.secretario):''}`+
+    [['documentosPresentados','Documentos presentados'],['prioridadTarea','Prioridad'],['estadoDocumental','Estado documental'],['fechaEstado','Fecha de estado']].filter(([k])=>!vacio(r[k])).map(([k,l])=>camp(l,htmlTxt(r[k]))).join('')+`</div>`;
+  if(c.obs)h+=`<h6 class="sec-h">Observaciones</h6><div class="obs">${esc(c.obs)}</div>`;
+  if(c.aud.length)h+=`<h6 class="sec-h">Audiencias (${c.aud.length})</h6>`+c.aud.map(a=>`<div class="hi"><strong>${fmt(a.f)}</strong><small>${a.f>=h0?'Próxima':'Realizada'}${a.det?' · '+esc(a.det):''}</small></div>`).join('');
+  [['vencimientos','Vencimientos'],['diligencias','Diligencias'],['actividades','Actividades'],['seguimiento','Seguimiento'],['firmaDigital','Firma digital']].forEach(([k,l])=>{
+    if(Array.isArray(r[k])&&r[k].length)h+=`<h6 class="sec-h mt-3">${l} (${r[k].length})</h6>`+r[k].map(x=>`<div class="hi">${vHtml(x)}</div>`).join('');
+  });
+  const ex=Object.keys(r).filter(k=>!CONOCIDAS.includes(k)&&!vacio(r[k]));
+  if(ex.length)h+=`<h6 class="sec-h mt-3">Otros datos</h6>`+ex.map(k=>`<div class="hi"><strong>${esc(ETQ[k]||k)}</strong><div>${vHtml(r[k])}</div></div>`).join('');
+  return h;
+}
+function ver(id){
+  const c=st.rows.find(x=>x.id===id);if(!c)return;cur=c;
+  $('dT').textContent=c.nro?'Expte. '+c.nro:'Expediente';
+  $('dB').innerHTML=detalleHtml(c);
+  bootstrap.Modal.getOrCreateInstance($('mDet')).show();
+}
+function copiar(txt){
+  const ok=()=>toast('Número copiado: '+txt);
+  const alt=()=>{const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('No se pudo copiar','err')}t.remove()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,alt);else alt();
+}
+
+/* ========== Alta y edición ========== */
+const ESTADOS_UI=['En trámite','Finalizado','Archivado'];
+const aLocal=i=>{const d=dt(i);return d?`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`:''};
+const plantilla=()=>({actividades:[],observacionesGenerales:'',tipoProceso:'',firmaDigital:[],audiencias:[],numeroCaratula:'',documentosPresentados:'',prioridadTarea:'',estadoProcesal:'En trámite',empleado:'',vencimientos:[],modoIntervencion:'',fechaEstado:'',seguimiento:[],fechaActualizacion:'',estadoDocumental:'',juzgado:''});
+const normNro=s=>String(s||'').trim().replace(/\s*\/\s*/g,'/');
+
+function limpiarFiltros(){
+  Object.keys(flt).forEach(k=>flt[k]='');busq='';$('q').value='';
+  ['fTipo','fEmp','fJuz','fModo','fAnio','fOrig'].forEach(id=>$(id).value='');pag=1;render();
+}
+/* Lleva la tabla hasta el registro (quita filtros si lo estaban ocultando) y lo resalta un momento */
+function mostrar(id){
+  const lista=()=>ordenar(grupos(base())[tab].filter(c=>coincide(c,busq)));
+  let L=lista(),i=L.findIndex(c=>c.id===id);
+  if(i<0){flt={tipo:'',emp:'',juz:'',modo:'',anio:'',origen:''};busq='';$('q').value='';tab='todos';if(ord==='aud')ord='fecha';poblar();L=lista();i=L.findIndex(c=>c.id===id)}
+  if(i<0)return;
+  pag=Math.floor(i/PER)+1;resalt=id;render();
+  const tr=document.querySelector('tr.hl');if(tr)tr.scrollIntoView({block:'center',behavior:'smooth'});
+  setTimeout(()=>{resalt=null;document.querySelectorAll('tr.hl').forEach(t=>t.classList.remove('hl'))},3500);
+}
+function audFila(a,i){
+  const ok=a&&typeof a==='object';
+  return `<div class="aud-row" data-i="${i}"><input type="datetime-local" class="form-control" value="${esc(ok?aLocal(a.fechaHora):'')}" aria-label="Fecha y hora de la audiencia"><input type="text" class="form-control" placeholder="Detalle (opcional)" value="${esc(ok?htmlTxt(a.detalle):'')}" aria-label="Detalle de la audiencia"><button type="button" class="btn-t" data-rm title="Quitar audiencia" aria-label="Quitar audiencia"><i class="bi bi-trash"></i></button></div>`;
+}
+function sugerencias(){
+  const op=f=>[...new Set(st.rows.map(f).filter(v=>v&&v!=='—'))].sort((a,b)=>a.localeCompare(b,'es')).map(v=>`<option value="${esc(v)}">`).join('');
+  $('dlTipo').innerHTML=op(c=>c.tipo);$('dlModo').innerHTML=op(c=>c.modo);$('dlJuz').innerHTML=op(c=>c.juz);$('dlEmp').innerHTML=op(c=>c.emp);
+}
+function avisoDup(){
+  const n=normNro($('eNro').value),k=n?st.rows.filter(c=>c.id!==edId&&c.nro===n).length:0;
+  $('eDup').innerHTML=k?`<i class="bi bi-exclamation-triangle me-1"></i>Ya hay ${k} registro${k>1?'s':''} con este número.`:'';
+}
+function abrirEditor(id){
+  const c=id?st.rows.find(x=>x.id===id):null;
+  if(id&&!c)return;
+  edId=c?c.id:null;sugerencias();
+  const r=c?c.raw:{},dato=v=>v&&v!=='—'?v:'';
+  $('eT').innerHTML=c?`<i class="bi bi-pencil-square me-2"></i>Editar ${c.nro?'expte. '+esc(c.nro):'expediente'}`:'<i class="bi bi-plus-circle me-2"></i>Nuevo expediente';
+  $('eNro').value=c?c.nro:'';$('eCar').value=c?c.car:'';
+  $('eTipo').value=c?dato(c.tipo):'';$('eModo').value=c?dato(c.modo):'';$('eJuz').value=c?dato(c.juz):'';$('eEmp').value=c?dato(c.emp):'';
+  const est=c?String(r.estadoProcesal||'').trim():'En trámite';
+  const ops=[...(c&&!est?[['','Sin estado']]:[]),...ESTADOS_UI.map(e=>[e,e]),...(est&&!ESTADOS_UI.includes(est)?[[est,est]]:[])];
+  $('eEst').innerHTML=ops.map(([v,l])=>`<option value="${esc(v)}" ${v===est?'selected':''}>${esc(l)}</option>`).join('');
+  $('eObs').value=c?c.obs:'';
+  $('eAud').innerHTML=(Array.isArray(r.audiencias)?r.audiencias:[]).map(audFila).join('');
+  avisoDup();
+  bootstrap.Modal.getOrCreateInstance($('mEdit')).show();
+  $('mEdit').addEventListener('shown.bs.modal',()=>$('eNro').focus(),{once:true});
+}
+function guardarEdicion(e){
+  e.preventDefault();
+  const nro=normNro($('eNro').value),car=$('eCar').value.trim();
+  if(!nro&&!car){toast('Ingrese al menos el número o la carátula del expediente','err');$('eNro').focus();return}
+  const i=edId?st.raw.findIndex(x=>x.id===edId):-1;
+  const prev=i>=0?st.raw[i]:null,r=prev||{},c=prev?st.rows.find(x=>x.id===edId):null;
+  const aud0=Array.isArray(r.audiencias)?r.audiencias:[];
+  /* Las audiencias que no se tocaron se conservan tal cual (con sus campos originales) */
+  const aud=[...document.querySelectorAll('#eAud .aud-row')].map(row=>{
+    const ix=row.dataset.i,o=ix!==''?aud0[+ix]:null,[fi,di]=row.querySelectorAll('input'),f=fi.value,d=di.value.trim();
+    if(!f)return(o&&typeof o==='object'&&!dt(o.fechaHora))?o:null;
+    if(!o||typeof o!=='object')return{fechaHora:f,detalle:d};
+    const x={...o};if(f!==aLocal(o.fechaHora))x.fechaHora=f;if(d!==htmlTxt(o.detalle).trim())x.detalle=d;return x;
+  }).filter(Boolean);
+  const obs=$('eObs').value.replace(/\r/g,'').trim();
+  const nuevo={...plantilla(),...r,
+    id:prev?prev.id:nuevoId(),
+    numeroCaratula:nro?(car?nro+' - '+car:nro):car,
+    tipoProceso:$('eTipo').value.trim(),modoIntervencion:$('eModo').value.trim(),juzgado:$('eJuz').value.trim(),empleado:$('eEmp').value.trim(),
+    estadoProcesal:$('eEst').value,audiencias:aud,fechaActualizacion:new Date().toISOString()};
+  if(!c||obs!==c.obs.trim())nuevo.observacionesGenerales=obs;   // si no se tocó, queda el texto original
+  const raw=st.raw.slice();if(i>=0)raw[i]=nuevo;else raw.push(nuevo);
+  st.loc.add(nuevo.id);
+  aplicar(raw,st.meta||{origen:'importado',nombre:'cambios locales',fecha:new Date().toISOString(),fileSig:''});
+  bootstrap.Modal.getInstance($('mEdit')).hide();
+  mostrar(nuevo.id);
+  toast(i>=0?'Expediente actualizado':'Expediente agregado');
+}
+
+/* ========== Impresión ========== */
+const CSS_LISTA='@page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;font-size:10.5px;color:#111}h2{margin:0 0 4px;font-size:16px}p{margin:0 0 10px;color:#444}table{width:100%;border-collapse:collapse}th,td{border:1px solid #aaa;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eceff5}thead{display:table-header-group}tr{page-break-inside:avoid}';
+const CSS_FICHA='@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;font-size:11px;color:#111}h1{font-size:19px;margin:0 0 2px}.sub{color:#444;margin-bottom:6px}.mb-3{margin-bottom:8px}.mt-3{margin-top:12px}.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 16px;margin:10px 0}.dl div{border-bottom:1px solid #ccc;padding:3px 0}.dl span{display:block;font-size:9px;text-transform:uppercase;font-weight:700;color:#555}.dl b{font-weight:600;overflow-wrap:anywhere}.sec-h{margin:14px 0 4px;padding-bottom:2px;border-bottom:2px solid #333;font-size:12px}.hi{margin:0 0 5px;padding:4px 8px;border-left:3px solid #555;page-break-inside:avoid;overflow-wrap:anywhere}.hi small{display:block;color:#555}.obs{white-space:pre-wrap;border:1px solid #bbb;padding:6px 8px;overflow-wrap:anywhere}hr{border:0;border-top:1px dotted #aaa;margin:3px 0}';
+function ventanaImpresion(titulo,css,cuerpo){
+  const w=window.open('','_blank');if(!w){toast('Habilite las ventanas emergentes para imprimir','err');return}
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(titulo)}</title><style>${css}</style></head><body>${cuerpo}</body></html>`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),400);
+}
+function imprimirFicha(id){
+  const c=st.rows.find(x=>x.id===id);if(!c)return;
+  ventanaImpresion('Expte. '+(c.nro||c.car),CSS_FICHA,`<h1>${c.nro?'Expte. '+esc(c.nro):'Expediente'}</h1><div class="sub">Dra. Patricia Soledad Riveros · Impreso el ${fmt(new Date())}</div>`+detalleHtml(c));
+}
+function imprimir(modo){
+  const todo=modo==='todo';
+  const L=todo?ordenar(st.rows):ordenar(grupos(base())[tab].filter(c=>coincide(c,busq)));
+  if(!L.length){toast('No hay expedientes para imprimir','err');return}
+  const p=[];
+  if(!todo){p.push(TN[tab]);const f=flt;
+    if(f.tipo)p.push('proceso: '+f.tipo);if(f.emp)p.push('empleado: '+f.emp);if(f.juz)p.push('juzgado: '+f.juz);if(f.modo)p.push('intervención: '+f.modo);if(f.anio)p.push('año: '+(f.anio==='0'?'sin año':f.anio));
+    if(f.origen)p.push('origen: '+({datos:'gestión de Secretaría',nueva:'causas nuevas',hist:'causas históricas',def:'defensoría',sdef:'secretaría · causas'}[f.origen]||'expedientes'));
+    if(busq.trim())p.push('búsqueda: «'+busq.trim()+'»')}
+  ventanaImpresion('Expedientes',CSS_LISTA,`<h2>Expedientes (${L.length})</h2><p>Dra. Patricia Soledad Riveros · ${esc(todo?'Todos los expedientes':p.join(' · '))} · Impreso el ${fmt(new Date())}</p><table><thead><tr><th>Expediente</th><th>Carátula</th><th>Tipo</th><th>Modo</th><th>Juzgado</th><th>Empleado</th><th>Estado</th><th>Audiencias</th><th>Observaciones</th></tr></thead><tbody>${L.map(c=>`<tr><td><strong>${esc(c.nro||'s/n')}</strong>${{datos:'<br>(gestión)',nueva:'<br>(nueva)',hist:'<br>(histórica)',def:'<br>(defensoría)',sdef:'<br>(secretaría)'}[c.orig]||''}</td><td>${esc(c.car)}</td><td>${esc(c.tipo)}</td><td>${esc(c.modo)}</td><td>${esc(c.juz)}</td><td>${esc(c.emp)}</td><td>${esc(c.estado)}</td><td>${esc(c.aud.map(a=>fcorta(a.f)).join(' · '))}</td><td>${esc(cortar(c.obs.replace(/\s+/g,' '),160))}</td></tr>`).join('')}</tbody></table>`);
+}
+
+/* ========== Reporte estadístico ========== */
+let ch={};
+const PAL=['#0ea5e9','#06b6d4','#0f8f7e','#b45309','#6366f1','#94a3b8','#f59e0b','#10b981','#ef4444','#8b5cf6'];
+function dibujar(){
+  if(typeof Chart==='undefined'){toast('No se pudo cargar la librería de gráficos','err');return}
+  Object.values(ch).forEach(x=>x&&x.destroy());ch={};
+  const e=$('rEmp').value,L=st.rows.filter(c=>!e||c.emp===e);
+  const sum=(k)=>L.filter(c=>c.ek===k).length;
+  $('rTot').innerHTML=[['Expedientes',L.length],['En trámite',sum('tram')],['Finalizados',sum('fin')],['Archivados',sum('arch')],['Con audiencias',L.filter(c=>c.aud.length).length]].map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  Chart.defaults.font.family="'Plus Jakarta Sans',sans-serif";
+  const top=(f,n)=>[...cnt(L,f).entries()].sort((a,b)=>b[1]-a[1]).slice(0,n);
+  const corto=function(v){const l=this.getLabelForValue(v);return l.length>30?l.slice(0,29)+'…':l};
+  const barras=(id,arr)=>{ch[id]=new Chart($(id),{type:'bar',data:{labels:arr.map(x=>x[0]),datasets:[{data:arr.map(x=>x[1]),backgroundColor:PAL,borderRadius:6}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{ticks:{callback:corto}}},plugins:{legend:{display:false}}}})};
+  barras('cTipo',top(c=>c.tipo,10));
+  barras('cModo',top(c=>c.modo,10));
+  barras('cJuz',top(c=>c.juz,10));
+  const emps=top(c=>c.emp,12).map(x=>x[0]),por=(k)=>emps.map(n=>L.filter(c=>c.emp===n&&c.ek===k).length);
+  ch.cEmp=new Chart($('cEmp'),{type:'bar',data:{labels:emps,datasets:[{label:'En trámite',data:por('tram'),backgroundColor:'#0ea5e9'},{label:'Finalizados',data:por('fin'),backgroundColor:'#10b981'},{label:'Archivados',data:por('arch'),backgroundColor:'#94a3b8'}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,ticks:{callback:corto}},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}},plugins:{legend:{position:'bottom'}}}});
+  const an=[...cnt(L,c=>c.anio).entries()].sort((a,b)=>a[0]-b[0]);
+  ch.cAnio=new Chart($('cAnio'),{type:'line',data:{labels:an.map(x=>x[0]||'Sin año'),datasets:[{label:'Expedientes',data:an.map(x=>x[1]),borderColor:'#0ea5e9',backgroundColor:'#0ea5e9',tension:.25,pointRadius:4,borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{beginAtZero:true,ticks:{precision:0}}},plugins:{legend:{display:false}}}});
+}
+function abrirReporte(){
+  const m=cnt(st.rows,c=>c.emp);
+  $('rEmp').innerHTML='<option value="">Todos</option>'+[...m.keys()].sort((a,b)=>a.localeCompare(b,'es')).map(k=>`<option value="${esc(k)}">${esc(k)} (${m.get(k)})</option>`).join('');
+  bootstrap.Modal.getOrCreateInstance($('mRep')).show();
+}
+
+/* ========== Eventos ========== */
+$('btnImp').onclick=$('btnImp2').onclick=()=>$('file').click();
+$('file').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)leerArchivos(fs)};
+$('estArch').onclick=e=>{if(e.target.closest('#estElegir'))$('file').click()};
+$('btnRec').onclick=recargar;
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>exportar(b.dataset.ex));
+$('btnNuevo').onclick=()=>abrirEditor();
+$('eForm').onsubmit=guardarEdicion;
+$('eNro').oninput=avisoDup;
+$('eAddAud').onclick=()=>{$('eAud').insertAdjacentHTML('beforeend',audFila(null,''));const f=$('eAud').lastElementChild.querySelector('input');if(f)f.focus()};
+$('eAud').onclick=e=>{const b=e.target.closest('[data-rm]');if(b)b.closest('.aud-row').remove()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;if(tab==='aud')ord='aud';else if(ord==='aud')ord='fecha';pag=1;render()};
+$('seg').onclick=e=>{const b=e.target.closest('[data-o]');if(b){ord=b.dataset.o;pag=1;render()}};
+$('q').oninput=e=>{busq=e.target.value;pag=1;render()};
+$('pg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pag+=+b.dataset.p;render()}};
+[['fTipo','tipo'],['fEmp','emp'],['fJuz','juz'],['fModo','modo'],['fAnio','anio'],['fOrig','origen']].forEach(([id,k])=>$(id).onchange=e=>{flt[k]=e.target.value;pag=1;render()});
+$('fClr').onclick=limpiarFiltros;
+document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>imprimir(b.dataset.pr));
+$('rep').onclick=abrirReporte;
+$('rEmp').onchange=dibujar;
+$('mRep').addEventListener('shown.bs.modal',dibujar);
+$('mRep').addEventListener('hidden.bs.modal',()=>{Object.values(ch).forEach(x=>x&&x.destroy());ch={}});
+$('tbl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v)ver(b.dataset.v);
+  else if(b.dataset.e)abrirEditor(b.dataset.e);
+  else if(b.dataset.pf)imprimirFicha(b.dataset.pf);
+  else if(b.dataset.c){const c=st.rows.find(x=>x.id===b.dataset.c);if(c)copiar(c.nro||c.car)}};
+$('dCopy').onclick=()=>{if(cur)copiar(cur.nro||cur.car)};
+$('dPrint').onclick=()=>{if(cur)imprimirFicha(cur.id)};
+$('dEdit').onclick=()=>{if(!cur)return;const id=cur.id;$('mDet').addEventListener('hidden.bs.modal',()=>abrirEditor(id),{once:true});bootstrap.Modal.getInstance($('mDet')).hide()};
+
+/* Arrastrar y soltar un .json sobre la página */
+let dn=0;
+const esArch=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+addEventListener('dragenter',e=>{if(esArch(e)){dn++;$('drop').classList.add('on')}});
+addEventListener('dragleave',e=>{if(esArch(e)){dn=Math.max(0,dn-1);if(!dn)$('drop').classList.remove('on')}});
+addEventListener('dragover',e=>{if(esArch(e))e.preventDefault()});
+addEventListener('drop',e=>{if(!esArch(e))return;e.preventDefault();dn=0;$('drop').classList.remove('on');const fs=[...e.dataTransfer.files];if(fs.length)leerArchivos(fs)});
+
+iniciar();
+})();
+</script>
+
+<script>
+(function(){'use strict';
+const DESTINO='index.html';        // pantalla de acceso
+const SESION='riveros_sesion';    // misma marca que guarda index.html al ingresar
+const $=id=>document.getElementById(id);
+const btn=$('btnSalir'),pop=$('salirPop'),no=$('salirNo'),si=$('salirSi');
+if(!btn||!pop||!no||!si)return;
+const abierto=()=>pop.classList.contains('on');
+
+/* Alinea el aviso con el borde derecho del botón; si no entra en pantalla, lo corre y mantiene la flecha bajo el botón */
+function ubicar(){
+  const w=Math.min(340,document.documentElement.clientWidth-32);
+  const izq=btn.getBoundingClientRect().right-w;
+  pop.style.setProperty('--ar',Math.max(12,btn.offsetWidth/2-7)+'px');
+  pop.style.setProperty('--sh',(izq<16?16-izq:0)+'px');
+}
+function abrir(){ubicar();pop.classList.add('on');btn.setAttribute('aria-expanded','true');no.focus({preventScroll:true})}
+function cerrar(volver){pop.classList.remove('on');btn.setAttribute('aria-expanded','false');if(volver)btn.focus({preventScroll:true})}
+
+btn.addEventListener('click',()=>abierto()?cerrar():abrir());
+no.addEventListener('click',()=>cerrar(true));
+document.addEventListener('click',e=>{if(abierto()&&!e.target.closest('.salir'))cerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto())cerrar(true)});
+addEventListener('resize',()=>{if(abierto())ubicar()});
+
+si.addEventListener('click',()=>{
+  try{sessionStorage.removeItem(SESION)}catch(x){}
+  si.disabled=true;no.disabled=true;btn.disabled=true;
+  si.innerHTML='<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Saliendo…';
+  setTimeout(()=>{location.href=DESTINO},350);
+});
+})();
+</script>
+</body>
+</html>
