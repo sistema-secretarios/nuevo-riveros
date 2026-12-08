@@ -375,6 +375,45 @@ tbody tr.hl td{transition:background .6s}
 <div class="drop" id="drop"><i class="bi bi-file-earmark-arrow-up me-2"></i>Suelte los archivos JSON (secretarios-def, datos, causas nueva e histórica, defensoría) para importarlos</div>
 <div id="toasts"></div>
 
+<!-- ========== Firebase / Firestore: copia en la nube de cada expediente NUEVO ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeFirestore, persistentLocalCache, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* >>> PEGUE AQUÍ la configuración de su proyecto (Firebase Console → Configuración del proyecto → Tus apps → SDK) <<< */
+const firebaseConfig = {
+  apiKey: "AIzaSyDJZiGAhByx5zCIVg79fIMlzE1njuauW3k",
+  authDomain: "secretarios-def.firebaseapp.com",
+  projectId: "secretarios-def",
+  storageBucket: "secretarios-def.firebasestorage.app",
+  messagingSenderId: "533584198983",
+  appId: "1:533584198983:web:f51f57146ed16c813ca062"
+};
+const COLECCION = "expedientes";   // nombre de la colección en Firestore
+
+const configurado = !firebaseConfig.apiKey.startsWith("TU_");
+let db = null;
+if (configurado) {
+  try {
+    const app = initializeApp(firebaseConfig);
+    /* Caché persistente: si no hay conexión, Firestore guarda la escritura y la envía sola al volver internet */
+    db = initializeFirestore(app, { localCache: persistentLocalCache() });
+  } catch (e) { console.error("Firebase no pudo iniciarse:", e); }
+}
+
+/* La app principal llama a esto al crear un registro. Devuelve una promesa; nunca interrumpe el guardado local. */
+window.fbGuardarNuevo = async function (registro, seccion, persona) {
+  if (!db) throw new Error(configurado ? "Firebase no está disponible" : "Firebase sin configurar (falta firebaseConfig en app.html)");
+  const limpio = JSON.parse(JSON.stringify(registro));   // quita undefined, que Firestore no acepta
+  await setDoc(doc(db, COLECCION, String(limpio.id)), {
+    ...limpio,
+    seccion: seccion || "",
+    persona: persona || "",
+    creadoEn: serverTimestamp()
+  });
+};
+</script>
+
 <script>
 (function(){'use strict';
 
@@ -395,6 +434,7 @@ const EXPORT_EXP='riveros_expedientes.json';
 /* Si la misma causa figura en varios archivos se muestra una sola vez; ante datos distintos gana el origen de menor número */
 const UNIF=['nueva','hist','def','exp','sdef'];
 const RANGO={nueva:0,hist:1,def:2,exp:3,sdef:4};
+const PERSONA_FS=PERSONA;   // titular del panel, se guarda en Firestore para distinguir registros
 const PER=15;
 const TN={tram:'En trámite',aud:'Con audiencias',fin:'Finalizados',arch:'Archivados',todos:'Todos'};
 const CONOCIDAS=['id','numeroCaratula','tipoProceso','estadoProcesal','modoIntervencion','juzgado','empleado','fechaActualizacion','observacionesGenerales','audiencias','actividades','vencimientos','seguimiento','firmaDigital','documentosPresentados','prioridadTarea','estadoDocumental','fechaEstado','origen','secretario','numCausa','diligencias'];
@@ -1072,6 +1112,13 @@ function abrirEditor(id){
   bootstrap.Modal.getOrCreateInstance($('mEdit')).show();
   $('mEdit').addEventListener('shown.bs.modal',()=>$('eNro').focus(),{once:true});
 }
+/* Copia en Firestore los expedientes creados aquí. Si falla, el registro igual queda guardado en el navegador. */
+function enviarAFirestore(reg,seccion){
+  if(typeof window.fbGuardarNuevo!=='function'){toast('Se guardó en este navegador, pero Firebase aún no cargó (revise la conexión).','err');return}
+  window.fbGuardarNuevo(reg,seccion,PERSONA_FS)
+    .then(()=>toast('Guardado también en Firestore'))
+    .catch(e=>{console.error('Firestore:',e);toast('Se guardó localmente, pero no en Firestore: '+(e&&e.message||e),'err')});
+}
 function guardarEdicion(e){
   e.preventDefault();
   const nro=normNro($('eNro').value),car=$('eCar').value.trim();
@@ -1095,6 +1142,7 @@ function guardarEdicion(e){
   if(!c||obs!==c.obs.trim())nuevo.observacionesGenerales=obs;   // si no se tocó, queda el texto original
   const raw=st.raw.slice();if(i>=0)raw[i]=nuevo;else raw.push(nuevo);
   st.loc.add(nuevo.id);
+  if(i<0)enviarAFirestore(nuevo,tab);   // registro nuevo → además se copia a Firestore (no bloquea ni cambia lo local)
   aplicar(raw,st.meta||{origen:'importado',nombre:'cambios locales',fecha:new Date().toISOString(),fileSig:''});
   bootstrap.Modal.getInstance($('mEdit')).hide();
   mostrar(nuevo.id);
